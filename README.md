@@ -1,78 +1,129 @@
 # BriefReel
 
-Turn a short brief and screenshots into a finished **9:16 vertical demo video** with voiceover, animated captions, and original music.
+Turn a short brief, verified facts, and tool screenshots into a finished **1080x1920, 30 fps** vertical demo video with natural AI voiceover, synced word-level captions, original music, custom per-scene animation, and automated visual QA.
 
-Gemini Flash decides what each scene says (constrained strictly to `facts.md`). Your own code and templates decide how it looks and moves.
+---
 
-## Project layout
+## How the pipeline works
 
-```
+1. **Storyboard (`lib/storyboard.js`)** — Gemini generates `storyboard.json` from `brief.md`, `facts.md`, `brand.json`, and `assets/` (retried against strict template/field limits, ensuring Scene 1 hooks within 2 seconds).
+2. **Fact-Check (`lib/storyboard.js`)** — Verifies all viewer-facing copy (on-screen text, voiceover, and social caption) strictly against `facts.md` and surfaces flagged claims so you can fix them.
+3. **Voice & Timing (`lib/voice.js`, `lib/timing.js`)** — Synthesizes 48 kHz mono WAV narration per scene via Gemini 3.8 TTS (with persona/model/delivery direction and studio FFmpeg vocal mastering) or OS fallback, aligns words (`gemini-3.5-transcribe` or pause-aware energy alignment), and enforces whole-word cue timestamps.
+4. **Audio Mix (`lib/audio.js`)** — Builds a deterministic music bed + transition/cue SFX, RMS-matches voice clips across scenes, and smoothly ducks music under speech (`mix.wav`), followed by FFmpeg `-14 LUFS` loudness normalization without clipping.
+5. **Design & Custom Scenes (`lib/design.js`, `lib/scene_gen.js`, `templates/`)** — Lets you pick or randomize palettes, fonts, backgrounds, caption styles, transitions, and platform safe margins (`default`, `tiktok`, `reels`, `shorts`), and generates/regenerates sandboxed per-scene modules (`scenes/scene_NN.js`) driven purely by `render(T)`.
+6. **Stills & Automated QA (`lib/qa.js`)** — Captures full-resolution stills at start, cues, busiest moment, end, and transitions; checks text overflow, off-canvas bounds, caption/safe-margin collisions, `< 36px` body text, contrast, missing assets, and console errors; and runs Gemini vision review with automatic retries or fallback to built-in editorial templates.
+7. **Approval & Export (`lib/hash.js`, `lib/render.js`)** — A single SHA-256 project hash covers `storyboard.json`, `facts.md`, `brand.json`, `assets/`, `scenes/`, voice audio, and timings. Any change invalidates approval. Approved projects render changed scenes incrementally to MP4 via Playwright + FFmpeg (`-c copy` concat + `-c:v copy` audio mux) with atomic rename.
+
+---
+
+## Project structure
+
+```text
 briefreel/
-├── make.py            # CLI orchestrator (steps 1–10, resumable)
-├── project.py         # Step 1: Load & validate project folder
-├── storyboard.py      # Steps 2–3: Gemini Flash writer, validator, fact-checker, approval gate
-├── voice.py           # Step 4: Pluggable TTS -> audio/vo_01.wav..vo_NN.wav
-├── timing.py          # Steps 5–6: faster-whisper (+ energy fallback) word timing & timeline.json
-├── audio.py           # Step 7: Original music bed, SFX, voice ducking -> mix.wav
-├── render.py          # Steps 8–10: Template bundler, preview stills/QA, Playwright render, FFmpeg export
-├── templates/
-│   ├── _registry.json # Template schema, limits, and fields
-│   ├── _stage.html    # Shared canvas, brand CSS vars, captions, wipes, flash
-│   ├── hook.js
-│   ├── product_drop.js
-│   ├── ranked_list.js
-│   ├── reframe.js
-│   └── end_card.js
-└── projects/
-    ├── winnow/        # Reference recreation of ad2.html (with copied WAVs)
-    └── notepulse/     # Second product with custom theme + screenshot asset
+├── server.js               # Express API + BriefReel Studio web UI (port 3000)
+├── scripts/build.js        # Single-command CLI pipeline runner
+├── Dockerfile              # Node 22 + Playwright Chromium + FFmpeg + espeak-ng
+├── lib/
+│   ├── gemini.js           # Server-side @google/genai client (v1 + v1beta audio) & cost logger
+│   ├── project.js          # Project scaffolding, snapshots, brand/brief persistence
+│   ├── storyboard.js       # Gemini writer, deterministic validator & fact-checker
+│   ├── voice.js            # Gemini 3.8 TTS, voice options, speech prep & vocal mastering
+│   ├── timing.js           # Word alignment & strict whole-word cue matching
+│   ├── cues.js             # Whole-word cue parser & validator
+│   ├── audio.js            # Music bed, SFX, RMS voice leveling & sidechain ducking
+│   ├── design.js           # Palettes, font pairs, backgrounds, captions & card tokens
+│   ├── stage.js            # Sandboxed _stage.html builder & safe-margin presets
+│   ├── scene_gen.js        # Per-scene Gemini code generation & single-scene feedback loop
+│   ├── qa.js               # Static code audit + Playwright DOM checks + Gemini vision QA
+│   ├── render.js           # Stills capture & incremental MP4 concat export
+│   └── hash.js             # Unified content hash & approval/export gate checks
+├── templates/              # _stage.html, _registry.json & 10 editorial scene templates
+├── public/                 # BriefReel Studio frontend (preview player, editors, Design & Voice tabs)
+├── projects/               # Sample & user projects (e.g. clipnote-demo, focusflow-explainer, winnow)
+└── tests/                  # Automated tests (pipeline, approval/cues, voice & audio)
 ```
 
-## Setup
+---
 
-```powershell
-pip install -r requirements.txt
-playwright install chromium
+## Local setup
+
+### Prerequisites
+- **Node.js `>= 20`** (Node 22 recommended)
+- **FFmpeg** on `PATH`
+- **Playwright Chromium** (installed below)
+
+### Install & run
+
+```bash
+npm install
+npx playwright install chromium
+cp .env.example .env
 ```
 
-Copy `.env.example` to `.env` and add `GEMINI_API_KEY` when you want Gemini to write `storyboard.json`, fact-check claims against `facts.md`, or inspect preview stills.
+Open `.env` and set your **`GEMINI_API_KEY`** from [Google AI Studio](https://aistudio.google.com/apikey) (leave all other variables at their defaults unless you need custom overrides):
 
-Optional: install `faster-whisper` for true word-level alignment (otherwise BriefReel automatically falls back to a pause-aware energy aligner), and `edge-tts` for free neural TTS (otherwise Speko if configured, or built-in Windows SAPI).
-
-## Usage
-
-```powershell
-# Scaffold a new project folder (with optional theme & video type)
-python make.py --init projects/my-app --theme editorial_light --type explainer
-
-# List available visual themes, video types, and scene templates
-python make.py --list-themes
-python make.py --list-templates
-
-# Run the full pipeline (or override theme / video type)
-python make.py projects/winnow
-python make.py projects/winnow --only preview --theme brutalist
-
-# Auto-approve script and force offline Windows voiceover
-python make.py projects/notepulse --yes --tts sapi
-
-# Preview only (renders labeled contact sheet at previews/sheet.png)
-python make.py projects/winnow --only preview
-
-# Preview + Gemini Vision check for clipped/overlapping text
-python make.py projects/winnow --only preview --check-previews
-
-# Fix one step and resume from there
-python make.py projects/winnow --from timing
-python make.py projects/winnow --from audio
-python make.py projects/winnow --from render --force
+```env
+GEMINI_API_KEY=AIza...
 ```
 
-## Build order status
+Start BriefReel Studio on `http://localhost:3000`:
 
-1. Split `ad2.html` into reusable templates (`hook`, `product_drop`, `ranked_list`, `reframe`, `end_card`) — done.
-2. Second product (`projects/notepulse`) with hand-written `storyboard.json`, custom colors, music mood, and screenshot asset — done.
-3. Pluggable voiceover, word timing (`faster-whisper` + fallback), and automatic scene lengths (`timeline.json`) — done.
-4. Gemini Flash storyboard writer with JSON validation & retry — wired in `storyboard.py` (add `GEMINI_API_KEY` to `.env`).
-5. Automatic checks: template/asset/length validator + Gemini fact-check vs `facts.md` + optional Gemini Vision preview QA + human approval gate — wired in `storyboard.py` & `render.py`.
-6. Optional desktop/web UI wrapper — ready to add on top of `make.py` once you want one.
+```bash
+npm run dev
+```
+
+Run tests and syntax checks:
+
+```bash
+npm test
+npm run lint
+```
+
+---
+
+## Docker
+
+Build and run with Playwright Chromium, FFmpeg, system fonts, and `espeak-ng` pre-installed:
+
+```bash
+docker build -t briefreel .
+docker run --rm -p 3000:3000 -e GEMINI_API_KEY=AIza... -v $(pwd)/projects:/app/projects briefreel
+```
+
+---
+
+## CLI usage
+
+Run the full pipeline for an existing project from the terminal:
+
+```bash
+npm run build-video -- projects/clipnote-demo
+```
+
+Common flags:
+- `--from <step>` — Resume from `storyboard`, `factcheck`, `voice`, `timing`, `audio`, `scenes`, `qa`, `approve`, or `export`
+- `--yes` — Auto-approve after validation, fact-check, and QA pass
+- `--no-custom` — Use the built-in templates instead of generating custom scene files
+- `--compare` — Render both template and custom-scene outputs for side-by-side comparison
+- `--tts <provider>` — Override TTS provider (`gemini`, `speko`, `say`, `sapi`, `espeak`)
+- `--theme <name>` / `--seed <value>` — Override look theme or procedural design seed
+- `--force` — Re-run generation/rendering steps instead of reusing cached outputs
+
+---
+
+## Environment variables
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `GEMINI_API_KEY` | — | **Required** for AI storyboards, fact-checking, custom scenes, Gemini voice & vision QA |
+| `GEMINI_MODEL` | `gemini-helium` | Model for storyboard generation, fact-checking & QA |
+| `GEMINI_SCENE_MODEL` | `GEMINI_MODEL` | Optional separate model for custom scene code generation |
+| `GEMINI_TTS_MODEL` | `gemini-3.8-flash-lite-tts` | Default TTS model (`gemini-3.8-flash-tts` for Expressive mode) |
+| `GEMINI_TTS_VOICE` | `Kore` | Default voice persona (`Kore`, `Puck`, `Zephyr`, `Charon`, `Fenrir`) |
+| `GEMINI_TTS_STYLE` | — | Optional default delivery instruction override |
+| `GEMINI_TTS_LANGUAGE` | `en-US` | Spoken language tag |
+| `GEMINI_TRANSCRIBE_MODEL` | `gemini-3.5-transcribe` | Model for optional audio transcription alignment |
+| `SAFE_MARGIN_PRESET` | `default` | Platform safe margin preset (`default`, `tiktok`, `reels`, `shorts`) |
+| `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` | — | Optional custom Chromium binary path |
+| `TTS_PROVIDER` | `auto` | Force a specific TTS provider (`gemini`, `speko`, `say`, `sapi`, `espeak`) |
+| `SPEKO_API_URL`, `SPEKO_API_KEY`, `SPEKO_MODEL`, `SPEKO_VOICE`, `SPEKO_STYLE` | — | Optional Speko TTS configuration |
