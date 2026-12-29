@@ -1,0 +1,7 @@
+{
+  "name": "BriefReel",
+  "description": "Turn a short brief and screenshots into a 9:16 vertical demo video with voiceover, animated captions, and procedural themes.",
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

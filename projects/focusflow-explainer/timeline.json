@@ -1,0 +1,129 @@
+{
+  "title": "FocusFlow — How Deep Work Works",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "total_duration": 25.901,
+  "total_frames": 777,
+  "aligners": [
+    "energy"
+  ],
+  "audio": {
+    "bpm": 112,
+    "mood": "minimal"
+  },
+  "scenes": [
+    {
+      "template": "big_stat",
+      "voiceover": "Every single ping costs twenty three minutes of lost focus.",
+      "headline": "THE HIDDEN COST",
+      "tag": "RESEARCH",
+      "stat_value": "23m",
+      "stat_label": "TO REGAIN DEEP FOCUS AFTER ONE PING",
+      "bar_pct": 78,
+      "bar_label": "78% LOST TO CONTEXT SWITCHING",
+      "items": [
+        "Slack alerts",
+        "Inbox tabs",
+        "Social feeds"
+      ],
+      "cue": "twenty",
+      "index": 0,
+      "start": 0.0,
+      "duration": 4.371,
+      "end": 4.371,
+      "voice_file": "audio/vo_01.wav",
+      "voice_offset": 0.2,
+      "voice_duration": 3.721,
+      "aligner": "energy"
+    },
+    {
+      "template": "steps_flow",
+      "voiceover": "FocusFlow fixes that in three steps: pick a task, mute distractions, and lock in for fifty minutes.",
+      "headline": "HOW IT WORKS",
+      "tag": "3-STEP METHOD",
+      "items": [
+        "Pick one priority",
+        "Auto-mute noisy tabs",
+        "50m deep work block"
+      ],
+      "step_descs": [
+        "Set a single clear goal",
+        "Silence Slack & email",
+        "Followed by a 10m break"
+      ],
+      "cue": "three",
+      "index": 1,
+      "start": 4.371,
+      "duration": 7.003,
+      "end": 11.374,
+      "voice_file": "audio/vo_02.wav",
+      "voice_offset": 4.571,
+      "voice_duration": 6.353,
+      "aligner": "energy"
+    },
+    {
+      "template": "split_compare",
+      "voiceover": "Compare scattered multitasking with calm, uninterrupted flow.",
+      "headline": "SCATTERED VS FLOW",
+      "left_title": "MULTITASKING",
+      "right_title": "FOCUSFLOW",
+      "left_items": [
+        "Constant tab switching",
+        "Half-finished tasks",
+        "End-of-day burnout"
+      ],
+      "right_items": [
+        "One goal per block",
+        "Zero noisy alerts",
+        "Finish hours earlier"
+      ],
+      "cue": "flow",
+      "index": 2,
+      "start": 11.374,
+      "duration": 4.689,
+      "end": 16.063,
+      "voice_file": "audio/vo_03.wav",
+      "voice_offset": 11.574,
+      "voice_duration": 4.039,
+      "aligner": "energy"
+    },
+    {
+      "template": "quote_card",
+      "voiceover": "Makers rate it four point nine stars for protecting their mornings.",
+      "tag": "MAKER REVIEW",
+      "headline": "I finish my hardest work before lunch now.",
+      "quote": "I finish my hardest writing before lunch now—without touching my inbox.",
+      "author": "Maya Lin",
+      "author_role": "Staff Product Designer",
+      "badge": "4.9 ★",
+      "cue": "mornings",
+      "index": 3,
+      "start": 16.063,
+      "duration": 4.429,
+      "end": 20.492,
+      "voice_file": "audio/vo_04.wav",
+      "voice_offset": 16.263,
+      "voice_duration": 3.779,
+      "aligner": "energy"
+    },
+    {
+      "template": "end_card",
+      "voiceover": "Start your first focus block at focusflow dot app today.",
+      "headline": "START TODAY",
+      "product_name": "FocusFlow",
+      "logo_text": "F",
+      "cta": "FOCUS NOW.",
+      "subheadline": "focusflow.app · Reclaim your deep work.",
+      "cue": "today",
+      "index": 4,
+      "start": 20.492,
+      "duration": 5.409,
+      "end": 25.901,
+      "voice_file": "audio/vo_05.wav",
+      "voice_offset": 20.692,
+      "voice_duration": 3.609,
+      "aligner": "energy"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+- Product name: ClipNote.
+- Records meeting audio with a visual timeline waveform.
+- Shows a Weekly Product Synch example with 4 participants and a 58-minute recording.
+- Summarizes Key Takeaways in a dedicated panel.
+- Tracks Action Items with checkboxes and assigned owners.
+- Includes search, Calendar, My Notes, and Quick Access views in the sidebar.
+- Runs in a dark-mode web dashboard.

@@ -1,0 +1,76 @@
+{
+  "title": "ClipNote — Turn Meetings Into Next Steps",
+  "video_type": "product_demo",
+  "caption": "ClipNote turns a 58-minute recording into a searchable timeline, key takeaways, and checked action items in one dark-mode workspace. #productivity #meetings #productteams",
+  "scenes": [
+    {
+      "template": "hook",
+      "tag": "MEETINGS",
+      "headline": "DECISIONS GET LOST",
+      "subheadline": "Long calls bury the next steps.",
+      "pain_items": [
+        "58 min call",
+        "Scattered notes",
+        "Missed tasks"
+      ],
+      "twist_lead": "Keep it in",
+      "twist_word": "ClipNote",
+      "voiceover": "Long calls bury decisions. Keep every meeting clear with ClipNote.",
+      "cue": "decisions",
+      "cues": {
+        "twist": "ClipNote"
+      }
+    },
+    {
+      "template": "product_drop",
+      "headline": "RECORDING TIMELINE",
+      "subheadline": "Visual waveform with search in one dark-mode workspace.",
+      "window_title": "Weekly Product Synch",
+      "file_chip": "dashboard.jpg",
+      "asset": "dashboard.jpg",
+      "voiceover": "Open your Weekly Product Synch recording with a clean visual timeline waveform.",
+      "cue": "waveform"
+    },
+    {
+      "template": "big_stat",
+      "tag": "SAMPLE CALL",
+      "headline": "ONE CLEAR WORKSPACE",
+      "stat_value": "58 MIN",
+      "stat_label": "RECORDING WITH 4 PARTICIPANTS",
+      "bar_pct": 80,
+      "bar_label": "Key takeaways & action items",
+      "voiceover": "A fifty-eight minute recording with four participants stays organized in one dark-mode dashboard.",
+      "cue": "participants"
+    },
+    {
+      "template": "feature_grid",
+      "tag": "BUILT IN",
+      "headline": "EVERYTHING SIDE BY SIDE",
+      "items": [
+        "Key Takeaways",
+        "Action Items",
+        "Search & Calendar",
+        "My Notes"
+      ],
+      "feature_descs": [
+        "Dedicated summary panel",
+        "Checkboxes with owners",
+        "Find moments fast",
+        "Quick Access sidebar"
+      ],
+      "voiceover": "Review key takeaways, check off action items with assigned owners, and jump through My Notes or Calendar.",
+      "cue": "owners"
+    },
+    {
+      "template": "end_card",
+      "product_name": "ClipNote",
+      "logo_text": "C",
+      "headline": "CLEAR NEXT STEPS",
+      "subheadline": "Search, takeaways, and action items in one dark-mode workspace.",
+      "cta": "TRY CLIPNOTE",
+      "asset": "dashboard.jpg",
+      "voiceover": "ClipNote. Turn meetings into clear next steps.",
+      "cue": "steps"
+    }
+  ]
+}

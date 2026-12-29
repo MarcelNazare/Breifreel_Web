@@ -1,0 +1,1112 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+:root {
+  --bg: #060607;
+  --fg: #ffffff;
+  --accent: #d4f47a;
+  --on-accent: #0b0d04;
+  --danger: #ff4d4d;
+  --secondary: #8f7bff;
+  --tertiary: #ff6b4a;
+  --card: #141417;
+  --card-border: #2c2c33;
+  --surface-alt: #1f1f25;
+  --muted: #8b8b95;
+  --card-radius: 36px;
+  --card-border-w: 3px;
+  --card-shadow: none;
+  --font-display: 'Inter Display', Inter, system-ui, -apple-system, 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif;
+  --font-body: Inter, system-ui, -apple-system, 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  width:1080px;height:1920px;overflow:hidden;
+  background:var(--bg);font-family:var(--font-body);color:var(--fg)
+}
+div,span,svg,img{position:absolute}
+.big{
+  font-family:var(--font-display);font-weight:900;text-align:center;
+  width:1080px;left:0;line-height:.98;letter-spacing:-4px;white-space:nowrap
+}
+.lm{color:var(--accent)}
+.sc{left:0;top:0;width:1080px;height:1920px;display:none}
+.chip{
+  font-weight:800;border-radius:80px;padding:22px 42px;font-size:40px;white-space:nowrap
+}
+.card{
+  background:var(--card);
+  border:var(--card-border-w) solid var(--card-border);
+  border-radius:var(--card-radius);
+  box-shadow:var(--card-shadow);
+}
+
+/* Theme-specific card & caption refinements */
+body[data-theme="editorial_light"] .big { letter-spacing: -2px; }
+body[data-theme="brutalist"] .chip { border-radius: 8px; border: 4px solid #000; box-shadow: 6px 6px 0 #000; }
+body[data-theme="glass_minimal"] .card { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+body[data-theme="terminal_dev"] .big { letter-spacing: -2px; }
+body[data-theme="terminal_dev"] .chip { border-radius: 10px; border: 2px solid var(--accent); }
+
+#cap{left:40px;width:1000px;top:1500px;text-align:center}
+#cap span{
+  position:static;display:inline-block;
+  font:900 66px/1.25 var(--font-display);text-transform:uppercase;
+  padding:2px 14px;margin:4px 2px;border-radius:14px;
+  -webkit-text-stroke:10px #000;paint-order:stroke fill
+}
+#cap span.on{
+  background:var(--accent);color:var(--on-accent);
+  -webkit-text-stroke:0;transform:scale(1.08) rotate(-2deg)
+}
+
+body[data-theme="editorial_light"] #cap {
+  top: 1510px;
+}
+body[data-theme="editorial_light"] #cap span {
+  text-transform: none;
+  font: 800 58px/1.3 var(--font-body);
+  -webkit-text-stroke: 0;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--fg);
+  border: 2px solid var(--card-border);
+  box-shadow: 0 8px 24px rgba(22, 22, 26, 0.08);
+  padding: 4px 18px;
+  margin: 4px 4px;
+}
+body[data-theme="editorial_light"] #cap span.on {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+  transform: scale(1.05);
+}
+
+body[data-theme="brutalist"] #cap span {
+  -webkit-text-stroke: 0;
+  background: #000;
+  color: #fff;
+  border-radius: 4px;
+  border: 4px solid #000;
+  box-shadow: 6px 6px 0 var(--accent);
+  padding: 4px 16px;
+  margin: 4px 5px;
+}
+body[data-theme="brutalist"] #cap span.on {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 6px 6px 0 #000;
+  transform: scale(1.07) rotate(-1.5deg);
+}
+
+body[data-theme="glass_minimal"] #cap span {
+  -webkit-text-stroke: 0;
+  text-transform: none;
+  font: 800 58px/1.28 var(--font-display);
+  background: rgba(15, 23, 42, 0.72);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+  padding: 6px 18px;
+  margin: 4px 4px;
+  border-radius: 20px;
+}
+body[data-theme="glass_minimal"] #cap span.on {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+  transform: scale(1.05);
+}
+
+body[data-theme="terminal_dev"] #cap span {
+  -webkit-text-stroke: 0;
+  font: 800 56px/1.28 var(--font-display);
+  background: #0d1117;
+  border: 2px solid var(--card-border);
+  color: var(--fg);
+  border-radius: 8px;
+  padding: 4px 14px;
+  margin: 4px 4px;
+}
+body[data-theme="terminal_dev"] #cap span.on {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+  transform: scale(1.06);
+}
+</style>
+
+<div id="bg" style="left:0;top:0;width:1080px;height:1920px">
+  <div id="b1" style="width:1500px;height:1500px;border-radius:50%"></div>
+  <div id="b2" style="width:1300px;height:1300px;border-radius:50%"></div>
+  <div id="grid" style="left:-90px;top:-90px;width:1260px;height:2100px;background-image:linear-gradient(#ffffff0c 2px,transparent 2px),linear-gradient(90deg,#ffffff0c 2px,transparent 2px);background-size:90px 90px"></div>
+</div>
+
+<div id="cam" style="left:0;top:0;width:1080px;height:1920px"></div>
+<div id="cap"></div>
+<div id="wipe" style="left:0;top:0;width:1080px;height:1920px;overflow:hidden"><div></div><div></div><div></div></div>
+<div id="flash" style="left:0;top:0;width:1080px;height:1920px;background:#fff;opacity:0"></div>
+
+<script>
+window.BRAND = {"name": "PulseDock", "logo_text": "P", "logo": "", "tagline": "Inspect every webhook locally.", "theme": "kinetic_dark", "video_type": "product_demo", "font_display": "Inter Display", "font_body": "Inter", "colors": {"bg": "#07090f", "fg": "#ffffff", "accent": "#3ef2c6", "on_accent": "#041210", "danger": "#ff4d6d", "secondary": "#6c7dff", "tertiary": "#ffb347", "card": "#111622", "card_border": "#263046"}, "audio": {"bpm": 124, "mood": "punchy"}};
+window.TIMELINE = {"title": "PulseDock — Local Webhook Inspector", "fps": 30, "width": 1080, "height": 1920, "total_duration": 27.992, "total_frames": 840, "aligners": ["energy"], "audio": {"bpm": 124, "mood": "punchy"}, "scenes": [{"template": "hook", "voiceover": "Still waiting for cloud webhook logs to refresh while your local build sits stuck?", "headline": "LOGS STUCK...", "tag": "THE OLD WAY", "counter_sub": "refreshing dashboard...", "pain_big": "3 BROKEN", "counter_label": "HOOKS.", "pain_items": ["404", "500", "TIMEOUT"], "bill_label": "Rate Limit", "bill_status": "BLOCKED", "bill_count": 4, "pain_peak": "AGAIN?", "twist_lead": "THERE'S A", "twist_word": "FASTER WAY!", "cue": "logs", "cues": {"pain": "local", "bills": "build", "forever": "sits", "twist": "stuck"}, "index": 0, "start": 0.0, "duration": 5.378, "end": 5.378, "voice_file": "audio/vo_01.wav", "voice_offset": 0.2, "voice_duration": 4.728, "aligner": "energy"}, {"template": "product_drop", "voiceover": "Meet PulseDock. One command starts a local webhook inspector right on your machine.", "headline": "PULSEDOCK", "subheadline": "runs on your machine", "window_title": "PulseDock / local :4040", "window_line1": "npx pulsedock", "window_line2": "Listening in 10s.", "drop_prompt": "Waiting for webhook...", "drop_done": "✓ POST /stripe/webhook 200", "file_chip": "⚡ POST /webhook", "badge_line1": "LOCAL FIRST", "badge_line2": "NO ACCOUNT", "cue": "command", "index": 1, "start": 5.378, "duration": 6.098, "end": 11.476, "voice_file": "audio/vo_02.wav", "voice_offset": 5.578, "voice_duration": 5.448, "aligner": "energy"}, {"template": "feature_grid", "voiceover": "Get full JSON diffs, one-click payload replay, and zero per-request limits.", "headline": "BUILT FOR DEVS", "tag": "KEY FEATURES", "items": ["10s CLI Setup", "1-Click Replay", "JSON Diffing", "Zero Limits"], "feature_icons": ["⚡", "🔁", "🔍", "∞"], "feature_descs": ["Single npx command", "Resend failed hooks", "Inspect headers & body", "No cloud logs or caps"], "cue": "replay", "index": 2, "start": 11.476, "duration": 6.122, "end": 17.598, "voice_file": "audio/vo_03.wav", "voice_offset": 11.676, "voice_duration": 5.472, "aligner": "energy"}, {"template": "split_compare", "voiceover": "No more cloud tunnels or rate limits—just fast local debugging from start to finish.", "headline": "CLOUD VS LOCAL", "left_title": "CLOUD TUNNELS", "right_title": "PULSEDOCK", "left_items": ["Account & token setup", "Per-request rate limits", "Slow dashboard reloads"], "right_items": ["No account required", "Zero request caps", "Instant local replay"], "cue": "local", "index": 3, "start": 17.598, "duration": 5.378, "end": 22.976, "voice_file": "audio/vo_04.wav", "voice_offset": 17.798, "voice_duration": 4.728, "aligner": "energy"}, {"template": "end_card", "voiceover": "Download PulseDock free at pulsedock dot dev today.", "headline": "START NOW", "product_name": "PulseDock", "logo_text": "P", "cta": "TRY IT FREE.", "subheadline": "pulsedock.dev · Inspect every webhook locally.", "cue": "today", "index": 4, "start": 22.976, "duration": 5.016, "end": 27.992, "voice_file": "audio/vo_05.wav", "voice_offset": 23.176, "voice_duration": 3.216, "aligner": "energy"}]};
+window.WORDS = [{"n": 0, "w": "Still", "s": 0.34, "e": 0.63}, {"n": 0, "w": "waiting", "s": 0.63, "e": 1.0}, {"n": 0, "w": "for", "s": 1.0, "e": 1.21}, {"n": 0, "w": "cloud", "s": 1.21, "e": 1.5}, {"n": 0, "w": "webhook", "s": 1.5, "e": 1.88}, {"n": 0, "w": "logs", "s": 1.88, "e": 2.13}, {"n": 0, "w": "to", "s": 2.13, "e": 2.3}, {"n": 0, "w": "refresh", "s": 2.3, "e": 2.67}, {"n": 0, "w": "while", "s": 2.67, "e": 2.97}, {"n": 0, "w": "your", "s": 2.97, "e": 3.41}, {"n": 0, "w": "local", "s": 3.41, "e": 3.7}, {"n": 0, "w": "build", "s": 3.7, "e": 3.99}, {"n": 0, "w": "sits", "s": 3.99, "e": 4.24}, {"n": 0, "w": "stuck?", "s": 4.24, "e": 4.53}, {"n": 1, "w": "Meet", "s": 5.718, "e": 5.968}, {"n": 1, "w": "PulseDock.", "s": 5.968, "e": 6.938}, {"n": 1, "w": "One", "s": 6.938, "e": 7.148}, {"n": 1, "w": "command", "s": 7.148, "e": 7.538}, {"n": 1, "w": "starts", "s": 7.538, "e": 7.878}, {"n": 1, "w": "a", "s": 7.878, "e": 8.008}, {"n": 1, "w": "local", "s": 8.008, "e": 8.308}, {"n": 1, "w": "webhook", "s": 8.308, "e": 8.698}, {"n": 1, "w": "inspector", "s": 8.698, "e": 9.178}, {"n": 1, "w": "right", "s": 9.178, "e": 9.478}, {"n": 1, "w": "on", "s": 9.478, "e": 9.988}, {"n": 1, "w": "your", "s": 9.988, "e": 10.248}, {"n": 1, "w": "machine.", "s": 10.248, "e": 10.628}, {"n": 2, "w": "Get", "s": 11.806, "e": 12.066}, {"n": 2, "w": "full", "s": 12.066, "e": 12.376}, {"n": 2, "w": "JSON", "s": 12.376, "e": 12.696}, {"n": 2, "w": "diffs,", "s": 12.696, "e": 13.066}, {"n": 2, "w": "one-click", "s": 13.066, "e": 13.916}, {"n": 2, "w": "payload", "s": 13.916, "e": 14.386}, {"n": 2, "w": "replay,", "s": 14.386, "e": 14.806}, {"n": 2, "w": "and", "s": 14.806, "e": 15.066}, {"n": 2, "w": "zero", "s": 15.066, "e": 15.676}, {"n": 2, "w": "per-request", "s": 15.676, "e": 16.356}, {"n": 2, "w": "limits.", "s": 16.356, "e": 16.776}, {"n": 3, "w": "No", "s": 18.028, "e": 18.188}, {"n": 3, "w": "more", "s": 18.188, "e": 18.428}, {"n": 3, "w": "cloud", "s": 18.428, "e": 18.718}, {"n": 3, "w": "tunnels", "s": 18.718, "e": 19.088}, {"n": 3, "w": "or", "s": 19.088, "e": 19.248}, {"n": 3, "w": "rate", "s": 19.248, "e": 19.488}, {"n": 3, "w": "limits—just", "s": 19.488, "e": 20.188}, {"n": 3, "w": "fast", "s": 20.198, "e": 20.438}, {"n": 3, "w": "local", "s": 20.438, "e": 20.728}, {"n": 3, "w": "debugging", "s": 20.728, "e": 21.168}, {"n": 3, "w": "from", "s": 21.168, "e": 21.418}, {"n": 3, "w": "start", "s": 21.418, "e": 21.708}, {"n": 3, "w": "to", "s": 21.708, "e": 21.868}, {"n": 3, "w": "finish.", "s": 21.868, "e": 22.188}, {"n": 4, "w": "Download", "s": 23.316, "e": 23.726}, {"n": 4, "w": "PulseDock", "s": 23.726, "e": 24.186}, {"n": 4, "w": "free", "s": 24.186, "e": 24.436}, {"n": 4, "w": "at", "s": 24.436, "e": 24.596}, {"n": 4, "w": "pulsedock", "s": 24.596, "e": 25.056}, {"n": 4, "w": "dot", "s": 25.056, "e": 25.516}, {"n": 4, "w": "dev", "s": 25.516, "e": 25.716}, {"n": 4, "w": "today.", "s": 25.716, "e": 26.006}];
+</script>
+
+<script>
+window.BR = (() => {
+  const $ = i => document.getElementById(i);
+  const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const pr = (t, a, d = .45) => cl((t - a) / d);
+  const out = x => 1 - Math.pow(1 - x, 3);
+  const back = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2);
+  const io = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const set = (e, o) => {
+    const el = typeof e === 'string' ? $(e) : e;
+    if (!el) return;
+    const s = el.style;
+    for (const k in o) s[k] = o[k];
+  };
+  const vis = (e, v) => set(e, { display: v ? 'block' : 'none' });
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+
+  const cleanWord = w => String(w || '').replace(/[^a-zA-Z0-9'-]/g, '').toLowerCase();
+
+  const THEMES = {
+    kinetic_dark: {
+      name: 'kinetic_dark',
+      polarity: 'dark',
+      bgMode: 'blobs_grid',
+      wipeMode: 'diagonal',
+      colors: {
+        bg: '#060607', fg: '#ffffff', accent: '#d4f47a', on_accent: '#0b0d04',
+        danger: '#ff4d4d', secondary: '#8f7bff', tertiary: '#ff6b4a',
+        card: '#141417', card_border: '#2c2c33', surface_alt: '#222228', muted: '#8b8b95'
+      },
+      cardRadius: '36px', cardBorderW: '3px', cardShadow: 'none',
+      fontDisplay: "'Inter Display', Inter, system-ui, -apple-system, 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif",
+      fontBody: "Inter, system-ui, -apple-system, 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif"
+    },
+    editorial_light: {
+      name: 'editorial_light',
+      polarity: 'light',
+      bgMode: 'paper_dots',
+      wipeMode: 'slide',
+      colors: {
+        bg: '#f6f2e9', fg: '#16161a', accent: '#d94e28', on_accent: '#ffffff',
+        danger: '#c92a2a', secondary: '#2b59c3', tertiary: '#e08e26',
+        card: '#ffffff', card_border: '#dcd4c4', surface_alt: '#ebe4d5', muted: '#6b6860'
+      },
+      cardRadius: '24px', cardBorderW: '2px', cardShadow: '0 16px 40px rgba(22,22,26,0.08)',
+      fontDisplay: "Georgia, 'Times New Roman', 'Inter Display', serif",
+      fontBody: "Inter, system-ui, -apple-system, 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif"
+    },
+    brutalist: {
+      name: 'brutalist',
+      polarity: 'light',
+      bgMode: 'brutal_grid',
+      wipeMode: 'shutter',
+      colors: {
+        bg: '#fffdf5', fg: '#000000', accent: '#ffe600', on_accent: '#000000',
+        danger: '#ff2e00', secondary: '#0055ff', tertiary: '#00c853',
+        card: '#ffffff', card_border: '#000000', surface_alt: '#f0ece0', muted: '#4a4a4a'
+      },
+      cardRadius: '6px', cardBorderW: '5px', cardShadow: '10px 10px 0 #000000',
+      fontDisplay: "'Arial Black', Impact, Inter, system-ui, sans-serif",
+      fontBody: "Inter, system-ui, -apple-system, 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif"
+    },
+    glass_minimal: {
+      name: 'glass_minimal',
+      polarity: 'dark',
+      bgMode: 'glass_mesh',
+      wipeMode: 'dissolve',
+      colors: {
+        bg: '#0b1020', fg: '#f5f7ff', accent: '#6ee7b7', on_accent: '#052e23',
+        danger: '#fb7185', secondary: '#818cf8', tertiary: '#38bdf8',
+        card: 'rgba(255,255,255,0.08)', card_border: 'rgba(255,255,255,0.18)', surface_alt: 'rgba(255,255,255,0.12)', muted: '#9aa5c4'
+      },
+      cardRadius: '32px', cardBorderW: '1.5px', cardShadow: '0 24px 60px rgba(0,0,0,0.28)',
+      fontDisplay: "'Inter Display', Inter, system-ui, -apple-system, sans-serif",
+      fontBody: "Inter, system-ui, -apple-system, sans-serif"
+    },
+    terminal_dev: {
+      name: 'terminal_dev',
+      polarity: 'dark',
+      bgMode: 'terminal_crt',
+      wipeMode: 'scanline',
+      colors: {
+        bg: '#090d12', fg: '#e6edf3', accent: '#39d353', on_accent: '#041408',
+        danger: '#f85149', secondary: '#58a6ff', tertiary: '#d29922',
+        card: '#111720', card_border: '#263241', surface_alt: '#1b2430', muted: '#7d8590'
+      },
+      cardRadius: '12px', cardBorderW: '2px', cardShadow: '0 0 0 1px rgba(57,211,83,0.14)',
+      fontDisplay: "'Cascadia Code', 'Fira Code', Consolas, monospace",
+      fontBody: "'Cascadia Code', 'Fira Code', Consolas, monospace"
+    }
+  };
+
+  let activeTheme = THEMES.kinetic_dark;
+
+  // Apply brand palette + design theme to CSS custom properties
+  function applyBrand(brand = {}) {
+    const tName = brand.theme && THEMES[brand.theme] ? brand.theme : 'kinetic_dark';
+    const th = THEMES[tName];
+    activeTheme = th;
+    if (document.body) {
+      document.body.dataset.theme = tName;
+      document.body.dataset.polarity = th.polarity;
+    }
+
+    const r = document.documentElement.style;
+    const override = Boolean(brand._theme_override);
+    const bc = brand.colors || {};
+    const tc = th.colors;
+
+    // When --theme is explicitly overridden on CLI, use the theme's full curated palette
+    // so light/dark contrast stays crisp.
+    const c = override ? { ...tc } : { ...tc, ...bc };
+
+    r.setProperty('--bg', c.bg);
+    r.setProperty('--fg', c.fg);
+    r.setProperty('--accent', c.accent);
+    r.setProperty('--on-accent', c.on_accent);
+    r.setProperty('--danger', c.danger);
+    r.setProperty('--secondary', c.secondary);
+    r.setProperty('--tertiary', c.tertiary);
+    r.setProperty('--card', c.card);
+    r.setProperty('--card-border', c.card_border);
+    r.setProperty('--surface-alt', c.surface_alt || tc.surface_alt);
+    r.setProperty('--muted', c.muted || tc.muted);
+    r.setProperty('--card-radius', th.cardRadius);
+    r.setProperty('--card-border-w', th.cardBorderW);
+    r.setProperty('--card-shadow', th.cardShadow);
+
+    const fDisp = (!override && brand.font_display && tName === 'kinetic_dark')
+      ? `'${brand.font_display}', ${brand.font_body || 'Inter'}, system-ui, sans-serif`
+      : th.fontDisplay;
+    const fBody = (!override && brand.font_body && tName === 'kinetic_dark')
+      ? `'${brand.font_body}', system-ui, sans-serif`
+      : th.fontBody;
+    r.setProperty('--font-display', fDisp);
+    r.setProperty('--font-body', fBody);
+
+    return { theme: th, colors: c };
+  }
+
+  function theme() {
+    return activeTheme;
+  }
+
+  // Find timestamp of a cue word inside scene index n; fallback to fractional progress
+  function wordTime(sceneIdx, keyword, fallbackFrac = 0.5) {
+    const tl = window.TIMELINE;
+    const sc = tl.scenes[sceneIdx];
+    const words = window.WORDS || [];
+    if (keyword) {
+      const target = cleanWord(keyword);
+      const hit = words.find(w => w.n === sceneIdx && cleanWord(w.w) === target);
+      if (hit) return hit.s;
+      const partial = words.find(w => w.n === sceneIdx && cleanWord(w.w).includes(target));
+      if (partial) return partial.s;
+    }
+    return sc.start + sc.duration * fallbackFrac;
+  }
+
+  // Scale font down cleanly if text is longer than expected
+  function fitSize(text, basePx, maxChars, minPx = 42) {
+    const len = String(text || '').length;
+    if (len <= maxChars) return basePx;
+    return Math.max(minPx, Math.round(basePx * (maxChars / len)));
+  }
+
+  function speakerSVG(w, h, id, accent) {
+    const acc = accent || (window.BRAND?.colors?.accent || '#d4f47a');
+    return `<svg width="${w}" height="${h}" viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet">
+      <defs><linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#3b2a7a"/><stop offset="1" stop-color="#0f3d3a"/>
+      </linearGradient></defs>
+      <rect x="-300" y="-300" width="700" height="700" fill="url(#g${id})"/>
+      <circle cx="50" cy="45" r="34" fill="${acc}" opacity=".14"/>
+      <path d="M17 101c2-29 17-37 33-37s31 8 33 37z" fill="#ff8a5c"/>
+      <rect x="45" y="54" width="10" height="13" rx="4" fill="#e9b08a"/>
+      <circle cx="50" cy="43" r="15" fill="#f2c19c"/>
+      <path d="M34 43c-1-24 33-24 32 0-4-11-28-11-32 0z" fill="#221a2e"/>
+      <path d="M33 45a17 19 0 0 1 34 0" fill="none" stroke="#111" stroke-width="3"/>
+      <rect x="29" y="40" width="7" height="13" rx="3.5" fill="${acc}"/>
+      <rect x="64" y="40" width="7" height="13" rx="3.5" fill="${acc}"/>
+    </svg>`;
+  }
+
+  const templates = {};
+  return {
+    $, cl, pr, out, back, io, lerp, set, vis, esc, cleanWord,
+    applyBrand, theme, wordTime, fitSize, speakerSVG,
+    register(name, def) { templates[name] = def; },
+    get(name) { return templates[name]; }
+  };
+})();
+</script>
+
+<script>
+/* --- end_card --- */
+window.BR.register('end_card', {
+  build(ctx) {
+    const { el, sc, idx, colors, brand } = ctx;
+    const { esc, wordTime, fitSize } = window.BR;
+    const cues = sc.cues || {};
+
+    const tStart = sc.start;
+    const tCta = wordTime(idx, sc.cue || cues.cta, 0.45) - 0.05;
+    ctx._t = { tStart, tCta };
+
+    const productName = sc.product_name || brand.name || 'BriefReel';
+    const logoText = sc.logo_text || brand.logo_text || productName.charAt(0).toUpperCase();
+    const cta = sc.cta || sc.headline || 'TRY IT NOW.';
+    const sub = sc.subheadline || brand.tagline || '';
+
+    const logoUri = sc.asset_uri || brand.logo_uri || '';
+    const logoInner = logoUri
+      ? `<img src="${esc(logoUri)}" style="width:100%;height:100%;object-fit:cover;border-radius:70px">`
+      : esc(logoText);
+
+    const isLight = ctx.theme && ctx.theme.polarity === 'light';
+    const particleAlt = isLight ? colors.fg : '#fff';
+
+    el.innerHTML = `
+      <div class="ec-burst" style="left:540px;top:520px">
+        ${Array.from({ length: 44 }, (_, i) =>
+          `<div class="ec-pt" style="width:${10 + (i % 4) * 7}px;height:${10 + (i % 4) * 7}px;border-radius:50%;background:${i % 3 ? colors.accent : particleAlt}"></div>`
+        ).join('')}
+      </div>
+      <svg class="ec-orb" style="left:340px;top:320px" width="400" height="400" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="46" fill="none" stroke="${colors.accent}" stroke-width="1.5" stroke-dasharray="40 20 8 20"/>
+      </svg>
+      <div class="ec-logo" style="left:400px;top:380px;width:280px;height:280px;border-radius:70px;background:${colors.accent};color:${colors.onAccent};font:900 190px/278px var(--font-display);text-align:center;box-shadow:0 0 140px ${colors.accent}99;overflow:hidden">${logoInner}</div>
+      <div class="big ec-nm" style="top:760px;font-size:${fitSize(productName, 230, 7, 108)}px;letter-spacing:-10px">${esc(productName)}</div>
+      <div class="big lm ec-bo" style="top:1040px;font-size:${fitSize(cta, 170, 9, 88)}px">${esc(cta)}</div>
+      <div class="big ec-kp" style="top:1250px;font-size:${fitSize(sub, 58, 28, 36)}px;font-weight:700;letter-spacing:-1px">${esc(sub)}</div>
+    `;
+
+    return { flashTimes: [tCta] };
+  },
+
+  render(T, _localT, ctx) {
+    const { el } = ctx;
+    const { pr, out, back, lerp, set } = window.BR;
+    const { tStart, tCta } = ctx._t;
+
+    set(el.querySelector('.ec-logo'), {
+      transform: `scale(${back(pr(T, tStart + 0.15, 0.6))}) rotate(${(1 - out(pr(T, tStart + 0.15, 0.8))) * -180}deg)`
+    });
+    set(el.querySelector('.ec-orb'), {
+      transform: `rotate(${T * 60}deg) scale(${1 + 0.04 * Math.sin(T * 6)})`,
+      opacity: pr(T, tStart + 0.5, 0.4)
+    });
+    set(el.querySelector('.ec-nm'), {
+      transform: `translateY(${(1 - back(pr(T, tStart + 0.4, 0.55))) * 200}px)`,
+      opacity: pr(T, tStart + 0.4, 0.25)
+    });
+    set(el.querySelector('.ec-bo'), {
+      transform: `scale(${lerp(3, 1, out(pr(T, tCta, 0.35)))})`,
+      opacity: T >= tCta ? 1 : 0
+    });
+    set(el.querySelector('.ec-kp'), {
+      transform: `translateY(${(1 - out(pr(T, tCta + 1, 0.5))) * 60}px)`,
+      opacity: pr(T, tCta + 1, 0.4)
+    });
+    el.querySelectorAll('.ec-pt').forEach((e, i) => {
+      const p = pr(T, tCta, 1.6);
+      const a = i * 2.399;
+      const r = out(p) * (330 + (i % 7) * 70);
+      set(e, {
+        left: Math.cos(a) * r + 'px',
+        top: Math.sin(a) * r + p * p * 200 + 'px',
+        opacity: T >= tCta ? 1 - p : 0
+      });
+    });
+  }
+});
+
+</script>
+<script>
+/* --- feature_grid --- */
+window.BR.register('feature_grid', {
+  build(ctx) {
+    const { el, sc, idx, colors } = ctx;
+    const { esc, wordTime, fitSize } = window.BR;
+    const cues = sc.cues || {};
+
+    const tStart = sc.start;
+    const tGrid = wordTime(idx, sc.cue || cues.grid, 0.24) - 0.08;
+    ctx._t = { tStart, tGrid };
+
+    const tag = sc.tag || 'BUILT FOR SPEED';
+    const headline = sc.headline || 'WHAT YOU GET';
+    const items = (sc.items && sc.items.length ? sc.items : [
+      'Fast setup',
+      'Zero lock-in',
+      'Clean exports',
+      'Full control'
+    ]).slice(0, 4);
+    const icons = (sc.feature_icons && sc.feature_icons.length ? sc.feature_icons : ['⚡', '🔒', '🎯', '✨']);
+    const descs = (sc.feature_descs && sc.feature_descs.length ? sc.feature_descs : []);
+    const hasAsset = Boolean(sc.asset_uri);
+
+    const gridTop = hasAsset ? 730 : 420;
+    const isTwoCol = items.length === 4 && !hasAsset;
+
+    el.innerHTML = `
+      <div class="chip fg-tag" style="left:50%;top:140px;transform:translateX(-50%);background:${colors.surfaceAlt};color:${colors.fg};border:2px solid ${colors.cardBorder}">${esc(tag)}</div>
+      <div class="big fg-h1" style="top:255px;font-size:${fitSize(headline, 114, 14, 66)}px">${esc(headline)}</div>
+
+      ${hasAsset ? `
+        <div class="card fg-img" style="left:60px;top:395px;width:960px;height:300px;overflow:hidden">
+          <img src="${esc(sc.asset_uri)}" style="width:100%;height:100%;object-fit:cover">
+        </div>
+      ` : ''}
+
+      ${items.map((title, i) => {
+        const icon = icons[i % icons.length];
+        const desc = descs[i] || '';
+        if (isTwoCol) {
+          const col = i % 2;
+          const row = Math.floor(i / 2);
+          return `
+            <div class="card fg-card" style="left:${60 + col * 495}px;top:${gridTop + row * 470}px;width:465px;height:435px;padding:36px">
+              <div style="position:static;width:96px;height:96px;border-radius:24px;background:${colors.accent};color:${colors.onAccent};font:900 48px/96px var(--font-display);text-align:center;margin-bottom:28px">${esc(icon)}</div>
+              <div style="position:static;font:900 ${fitSize(title, 44, 16, 30)}px/1.15 var(--font-display);margin-bottom:14px">${esc(title)}</div>
+              ${desc ? `<div style="position:static;font:600 28px/1.3 var(--font-body);color:${colors.muted}">${esc(desc)}</div>` : ''}
+            </div>
+          `;
+        }
+        const rowH = hasAsset ? 210 : 280;
+        const gap = 28;
+        return `
+          <div class="card fg-card" style="left:60px;top:${gridTop + i * (rowH + gap)}px;width:960px;height:${rowH}px;padding:28px 36px;display:flex;align-items:center;gap:30px">
+            <div style="position:static;flex-shrink:0;width:100px;height:100px;border-radius:24px;background:${colors.accent};color:${colors.onAccent};font:900 48px/100px var(--font-display);text-align:center">${esc(icon)}</div>
+            <div style="position:static;flex:1;min-width:0">
+              <div style="position:static;font:900 ${fitSize(title, 44, 24, 30)}px/1.15 var(--font-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(title)}</div>
+              ${desc ? `<div style="position:static;margin-top:8px;font:600 28px/1.25 var(--font-body);color:${colors.muted}">${esc(desc)}</div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('')}
+    `;
+    return {};
+  },
+
+  render(T, _localT, ctx) {
+    const { el } = ctx;
+    const { pr, out, back, set } = window.BR;
+    const { tStart, tGrid } = ctx._t;
+
+    set(el.querySelector('.fg-tag'), {
+      opacity: pr(T, tStart + 0.05, 0.25),
+      transform: `translateX(-50%) scale(${back(pr(T, tStart + 0.05, 0.35))})`
+    });
+    set(el.querySelector('.fg-h1'), {
+      opacity: pr(T, tStart + 0.12, 0.25),
+      transform: `translateY(${(1 - out(pr(T, tStart + 0.12, 0.4))) * 50}px)`
+    });
+
+    const imgEl = el.querySelector('.fg-img');
+    if (imgEl) {
+      set(imgEl, {
+        opacity: pr(T, tStart + 0.2, 0.35),
+        transform: `scale(${0.92 + 0.08 * out(pr(T, tStart + 0.2, 0.45))})`
+      });
+    }
+
+    el.querySelectorAll('.fg-card').forEach((c, i) => {
+      const p = pr(T, tGrid + i * 0.18, 0.42);
+      set(c, {
+        opacity: p > 0 ? 1 : 0,
+        transform: `translateY(${(1 - back(p)) * 110}px)`
+      });
+    });
+  }
+});
+
+</script>
+<script>
+/* --- hook --- */
+window.BR.register('hook', {
+  build(ctx) {
+    const { el, sc, idx, colors } = ctx;
+    const { esc, wordTime, fitSize } = window.BR;
+    const cues = sc.cues || {};
+
+    const tTag = cues.tag ? wordTime(idx, cues.tag, 0.04) - 0.1 : sc.start + 0.05;
+    const tMeh = wordTime(idx, cues.pain || sc.cue, 0.36) - 0.15;
+    const tBill = wordTime(idx, cues.bills, 0.62) - 0.1;
+    const tForever = wordTime(idx, cues.forever, 0.78) - 0.1;
+    const tTwist = wordTime(idx, cues.twist, 0.87) - 0.05;
+
+    ctx._t = { tTag, tMeh, tBill, tForever, tTwist };
+
+    const tagText = sc.tag || sc.subheadline || 'THE OLD WAY';
+    const headline = sc.headline || 'UPLOADING...';
+    const headSize = fitSize(headline, 150, 10, 88);
+    const counterSub = sc.counter_sub || 'still waiting...';
+    const painBig = sc.pain_big || '3 MEH';
+    const painParts = painBig.split(' ');
+    const painLead = painParts[0] || '3';
+    const painRest = painParts.slice(1).join(' ') || 'CLIPS';
+    const painLine2 = sc.counter_label || 'CLIPS.';
+    const painItems = (sc.pain_items && sc.pain_items.length ? sc.pain_items : ['😐', '😐', '😐']).slice(0, 3);
+    const billCount = Math.min(6, Math.max(2, sc.bill_count || 6));
+    const billLabel = sc.bill_label || 'Month';
+    const billStatus = sc.bill_status || 'CHARGED';
+    const foreverWord = sc.pain_peak || 'FOREVER?';
+    const twistLead = sc.twist_lead || "THAT'S";
+    const twistWord = sc.twist_word || 'BACKWARDS!';
+    const twistSize = fitSize(twistWord, 148, 10, 84);
+
+    const isLight = ctx.theme && ctx.theme.polarity === 'light';
+    const tagBg = isLight ? colors.fg : '#fff';
+    const tagFg = isLight ? colors.bg : '#000';
+    const barTrack = colors.surfaceAlt || '#2a1a1d';
+    const mehBg = colors.card || '#2a2a2e';
+    const mehBorder = colors.cardBorder || '#4a4a52';
+    const billBg = isLight ? colors.card : '#2b1216';
+    const billText = isLight ? colors.fg : '#fff';
+    const twistFg = isLight ? '#fff' : '#000';
+
+    el.innerHTML = `
+      <div class="hk-a1" style="left:0;top:0;width:1080px;height:1920px">
+        <div class="chip hk-tag" style="left:50%;top:200px;transform:translateX(-50%);background:${tagBg};color:${tagFg}">${esc(tagText)}</div>
+        <div class="big" style="top:370px;font-size:${headSize}px">${esc(headline)}</div>
+        <div class="big hk-pct" style="top:560px;font-size:430px;letter-spacing:-22px;color:${colors.danger}"></div>
+        <div style="left:90px;top:1060px;width:900px;height:46px;border-radius:23px;background:${barTrack}">
+          <div class="hk-bar" style="height:46px;border-radius:23px;background:${colors.danger};left:0;top:0"></div>
+        </div>
+        <div class="big hk-eta" style="top:1150px;font-size:46px;font-weight:600;letter-spacing:0;color:${colors.muted || '#b9a3a7'}">${esc(counterSub)}</div>
+      </div>
+      <div class="hk-a2" style="left:0;top:0;width:1080px;height:1920px">
+        <div class="big" style="top:250px;font-size:190px">${esc(painLead)} <span style="position:static;color:${colors.muted || '#8a8a93'}">${esc(painRest)}</span></div>
+        <div class="big" style="top:440px;font-size:${fitSize(painLine2, 190, 7, 100)}px">${esc(painLine2)}</div>
+        ${painItems.map((item, i) => `
+          <div class="card hk-meh" style="left:${70 + i * 325}px;top:730px;width:290px;height:500px;background:${mehBg};border-color:${mehBorder};color:${colors.fg};display:flex;align-items:center;justify-content:center;font-size:${item.length <= 2 ? 150 : 72}px;font-weight:800;text-align:center;padding:20px">${esc(item)}</div>
+        `).join('')}
+      </div>
+      <div class="hk-a3" style="left:0;top:0;width:1080px;height:1920px">
+        ${Array.from({ length: billCount }, (_, i) => `
+          <div class="card hk-bill" style="left:${130 + (i % 2) * 40}px;width:780px;height:150px;background:${billBg};border-color:${colors.danger};color:${billText};font:800 50px/144px var(--font-body);padding-left:50px">
+            ${esc(billLabel)} ${i + 1}<span style="right:50px;top:0;color:${colors.danger}">${esc(billStatus)}</span>
+          </div>
+        `).join('')}
+        <div class="big hk-fv" style="top:230px;font-size:${fitSize(foreverWord, 200, 8, 100)}px;color:${colors.danger}">${esc(foreverWord)}</div>
+      </div>
+      <div class="hk-a4" style="left:0;top:0;width:1080px;height:1920px">
+        <div class="big" style="top:520px;font-size:${fitSize(twistLead, 220, 7, 110)}px">${esc(twistLead)}</div>
+        <div class="big" style="top:760px;font-size:${twistSize}px;background:${colors.danger};color:${twistFg};padding:40px 0;transform:rotate(-4deg)">${esc(twistWord)}</div>
+      </div>
+    `;
+
+    return { flashTimes: [tTwist - 0.4] };
+  },
+
+  render(T, localT, ctx) {
+    const { el } = ctx;
+    const { pr, out, back, lerp, set, vis } = window.BR;
+    const { tTag, tMeh, tBill, tForever, tTwist } = ctx._t;
+
+    const a1 = el.querySelector('.hk-a1');
+    const a2 = el.querySelector('.hk-a2');
+    const a3 = el.querySelector('.hk-a3');
+    const a4 = el.querySelector('.hk-a4');
+
+    vis(a1, T < tMeh);
+    vis(a2, T >= tMeh && T < tBill);
+    vis(a3, T >= tBill && T < tTwist);
+    vis(a4, T >= tTwist);
+
+    set(el.querySelector('.hk-tag'), {
+      transform: `translateX(-50%) translateY(${(1 - back(pr(T, tTag))) * -500}px) rotate(-3deg)`
+    });
+    const pct = Math.min(99, Math.floor(3 + Math.max(0, localT) * 2.4));
+    el.querySelector('.hk-pct').textContent = pct + '%';
+    set(el.querySelector('.hk-bar'), { width: Math.min(880, 30 + Math.max(0, localT) * 24) + 'px' });
+    set(a1, { transform: `translate(${Math.sin(T * 47) * 3}px,0) scale(${1 + Math.max(0, localT) * 0.012})` });
+    set(el.querySelector('.hk-eta'), { opacity: 0.65 + 0.35 * Math.sin(T * 6) });
+
+    el.querySelectorAll('.hk-meh').forEach((e, i) => {
+      const p = pr(T, tMeh + 0.15 + i * 0.18, 0.4);
+      set(e, {
+        opacity: p > 0 ? 1 : 0,
+        transform: `translateY(${(1 - back(p)) * 700}px) rotate(${(i - 1) * 6}deg)`
+      });
+    });
+
+    el.querySelectorAll('.hk-bill').forEach((e, i) => {
+      const p = back(pr(T, tBill + i * 0.2, 0.35));
+      set(e, {
+        top: (490 + i * 150) + 'px',
+        opacity: p > 0 ? 1 : 0,
+        transform: `translateX(${(1 - p) * (i % 2 ? 1100 : -1100)}px) rotate(${i % 2 ? 3 : -3}deg)`
+      });
+    });
+
+    const f = pr(T, tForever, 0.35);
+    set(el.querySelector('.hk-fv'), {
+      opacity: f ? 1 : 0,
+      transform: `scale(${lerp(3, 1, out(f))}) rotate(-3deg)`
+    });
+
+    const q = back(pr(T, tTwist, 0.6));
+    set(a4, {
+      transform: `rotate(${(1 - q) * 180}deg) scale(${0.4 + 0.6 * q + Math.max(0, T - tTwist) * 0.03})`
+    });
+  }
+});
+
+</script>
+<script>
+/* --- product_drop --- */
+window.BR.register('product_drop', {
+  build(ctx) {
+    const { el, sc, idx, colors } = ctx;
+    const { esc, wordTime, fitSize } = window.BR;
+    const cues = sc.cues || {};
+
+    const tStart = sc.start;
+    const tDrop = wordTime(idx, sc.cue || cues.drop, 0.34);
+    const tLock = wordTime(idx, cues.badge || cues.lock, 0.64) - 0.1;
+    ctx._t = { tStart, tDrop, tLock };
+
+    const headline = sc.headline || (ctx.brand.name || 'PRODUCT').toUpperCase();
+    const headSize = fitSize(headline, 215, 7, 108);
+    const sub = sc.subheadline || 'built for speed';
+    const subSize = fitSize(sub, 76, 22, 48);
+    const winTitle = sc.window_title || `${ctx.brand.name || 'App'} / studio`;
+    const winLine1 = sc.window_line1 || 'One input in.';
+    const winLine2 = sc.window_line2 || 'Ready to ship.';
+    const dropPrompt = sc.drop_prompt || 'Drop your file here';
+    const dropDone = sc.drop_done || '✓ Loaded & ready';
+    const fileChip = sc.file_chip || '🎬 episode-42.mp4';
+    const badge1 = sc.badge_line1 || 'LOCAL FIRST';
+    const badge2 = sc.badge_line2 || 'PRIVATE';
+    const hasAsset = Boolean(sc.asset_uri);
+
+    ctx._dropPrompt = dropPrompt;
+    ctx._dropDone = dropDone;
+
+    const isLight = ctx.theme && ctx.theme.polarity === 'light';
+    const winBg = isLight ? colors.card : '#0c0c0e';
+    const winHeaderBg = isLight ? (colors.surfaceAlt || '#ebe4d5') : '#161619';
+    const winBorder = isLight ? colors.fg : '#3a3a42';
+    const dropBorder = isLight ? colors.muted : '#55555f';
+    const chipShadow = isLight ? '0 20px 45px rgba(0,0,0,0.18)' : '0 30px 60px #000';
+
+    const screenBody = hasAsset
+      ? `<img src="${esc(sc.asset_uri)}" style="left:0;top:70px;width:916px;height:526px;object-fit:cover">`
+      : `
+        <div style="left:0;top:112px;width:916px;text-align:center;font:800 50px/1.2 var(--font-display);color:${colors.fg}">
+          ${esc(winLine1)}<br><span style="position:static" class="lm">${esc(winLine2)}</span>
+        </div>
+        <div class="pd-drop" style="left:90px;top:280px;width:736px;height:260px;border:5px dashed ${dropBorder};border-radius:30px;text-align:center;font:700 34px/250px var(--font-body);color:${colors.muted || '#8b8b95'}">${esc(dropPrompt)}</div>
+      `;
+
+    el.innerHTML = `
+      <div class="big pd-h1" style="top:150px;font-size:${headSize}px">${esc(headline)}</div>
+      <div class="big lm pd-h2" style="top:370px;font-size:${subSize}px;letter-spacing:-2px">${esc(sub)}</div>
+      <div class="pd-lap" style="left:50px;top:560px;width:980px;height:700px;transform-origin:50% 60%">
+        <div style="left:20px;top:0;width:940px;height:620px;border-radius:34px;background:${winBg};border:12px solid ${winBorder};box-shadow:0 0 90px ${colors.accent}35;overflow:hidden">
+          <div style="left:0;top:0;width:920px;height:70px;background:${winHeaderBg};color:${colors.fg};font:800 28px/70px var(--font-body);padding-left:30px">
+            <span style="position:static;color:${colors.accent}">●</span> ${esc(winTitle)}
+          </div>
+          ${screenBody}
+        </div>
+        <div style="left:0;top:620px;width:980px;height:34px;border-radius:0 0 40px 40px;background:linear-gradient(#55555f,#2a2a30)"></div>
+      </div>
+      <div class="pd-ring" style="width:300px;height:300px;border-radius:50%;border:10px solid ${colors.accent};left:390px;top:820px"></div>
+      <div class="chip pd-file" style="left:50%;transform:translateX(-50%);background:${colors.accent};color:${colors.onAccent};font-size:46px;box-shadow:${chipShadow}">${esc(fileChip)}</div>
+      <div class="card pd-lock" style="left:80px;top:1190px;width:920px;height:240px;background:${colors.accent};border:0;color:${colors.onAccent};box-shadow:${chipShadow}">
+        <svg style="left:50px;top:45px" width="130" height="150" viewBox="0 0 26 30">
+          <path d="M6 13V8a7 7 0 0 1 14 0v5" fill="none" stroke="${colors.onAccent}" stroke-width="3.5"/>
+          <rect x="2" y="13" width="22" height="16" rx="3" fill="${colors.onAccent}"/>
+          <circle cx="13" cy="21" r="2.5" fill="${colors.accent}"/>
+        </svg>
+        <div style="left:220px;top:40px;font:900 ${fitSize(badge1 + ' ' + badge2, 68, 22, 46)}px/1.15 var(--font-display);white-space:nowrap">${esc(badge1)}<br>${esc(badge2)}</div>
+      </div>
+    `;
+
+    return {};
+  },
+
+  render(T, _localT, ctx) {
+    const { el, colors } = ctx;
+    const { pr, out, back, io, lerp, set } = window.BR;
+    const { tStart, tDrop, tLock } = ctx._t;
+
+    set(el.querySelector('.pd-h1'), {
+      transform: `scale(${lerp(2.4, 1, back(pr(T, tStart + 0.15, 0.55)))})`,
+      opacity: pr(T, tStart + 0.1, 0.15)
+    });
+    set(el.querySelector('.pd-h2'), {
+      transform: `translateY(${(1 - back(pr(T, tStart + 0.9))) * 80}px)`,
+      opacity: pr(T, tStart + 0.9, 0.3)
+    });
+    const l = out(pr(T, tStart + 0.2, 1.1));
+    set(el.querySelector('.pd-lap'), {
+      transform: `perspective(1900px) rotateY(${lerp(-34, -7, l) + Math.sin(T) * 3}deg) rotateX(${lerp(24, 7, l)}deg) scale(${lerp(0.7, 0.99, l)}) translateY(${(1 - l) * 300 - pr(T, tLock, 0.5) * 50}px)`
+    });
+
+    const f = io(pr(T, tDrop, 0.75));
+    set(el.querySelector('.pd-file'), {
+      top: lerp(380, 940, f) + 'px',
+      opacity: pr(T, tDrop - 0.05, 0.15) * (1 - pr(T, tDrop + 0.85, 0.25)),
+      transform: `translateX(-50%) scale(${lerp(1.3, 0.8, f)}) rotate(${lerp(-12, 3, f)}deg)`
+    });
+    const r = pr(T, tDrop + 0.72, 0.6);
+    set(el.querySelector('.pd-ring'), {
+      opacity: r > 0 ? 1 - r : 0,
+      transform: `scale(${0.3 + r * 2.6})`
+    });
+
+    const dropEl = el.querySelector('.pd-drop');
+    if (dropEl) {
+      const got = T > tDrop + 0.75;
+      set(dropEl, {
+        borderColor: got ? colors.accent : '#55555f',
+        background: got ? colors.accent + '18' : 'transparent',
+        color: got ? colors.accent : '#8b8b95'
+      });
+      dropEl.textContent = got ? ctx._dropDone : ctx._dropPrompt;
+    }
+
+    set(el.querySelector('.pd-lock'), {
+      transform: `translateY(${(1 - back(pr(T, tLock, 0.55))) * 800}px) rotate(-2deg)`,
+      opacity: T >= tLock ? 1 : 0
+    });
+  }
+});
+
+</script>
+<script>
+/* --- split_compare --- */
+window.BR.register('split_compare', {
+  build(ctx) {
+    const { el, sc, idx, colors } = ctx;
+    const { esc, wordTime, fitSize } = window.BR;
+    const cues = sc.cues || {};
+
+    const tStart = sc.start;
+    const tLeft = wordTime(idx, cues.left, 0.18) - 0.08;
+    const tVs = wordTime(idx, cues.vs, 0.44) - 0.08;
+    const tRight = wordTime(idx, sc.cue || cues.right, 0.54) - 0.08;
+    ctx._t = { tStart, tLeft, tVs, tRight };
+
+    const headline = sc.headline || 'SIDE BY SIDE';
+    const sub = sc.subheadline || '';
+    const leftTitle = sc.left_title || 'OLD WAY';
+    const rightTitle = sc.right_title || 'NEW WAY';
+    const vsLabel = sc.vs_label || 'VS';
+    const leftItems = (sc.left_items && sc.left_items.length ? sc.left_items : [
+      'Manual, slow setup',
+      'Scattered tools & tabs',
+      'Inconsistent output'
+    ]).slice(0, 3);
+    const rightItems = (sc.right_items && sc.right_items.length ? sc.right_items : [
+      'Automated in seconds',
+      'One clean workflow',
+      'Ready to ship'
+    ]).slice(0, 3);
+
+    const isLight = ctx.theme && ctx.theme.polarity === 'light';
+    const leftBg = isLight ? colors.surfaceAlt : '#1a1216';
+    const rightBg = isLight ? colors.card : '#101c18';
+
+    el.innerHTML = `
+      <div class="big sc-h1" style="top:145px;font-size:${fitSize(headline, 118, 13, 68)}px">${esc(headline)}</div>
+      ${sub ? `<div class="big sc-sub" style="top:270px;font-size:${fitSize(sub, 44, 30, 28)}px;font-weight:600;color:${colors.muted};letter-spacing:0">${esc(sub)}</div>` : ''}
+
+      <div class="card sc-left" style="left:60px;top:360px;width:960px;height:445px;background:${leftBg};border-color:${colors.danger};padding:34px 40px">
+        <div style="position:static;display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+          <span style="position:static;font:900 44px var(--font-display);color:${colors.danger}">${esc(leftTitle)}</span>
+          <span style="position:static;padding:8px 20px;border-radius:99px;background:${colors.danger};color:#fff;font:800 26px var(--font-body)">BEFORE</span>
+        </div>
+        ${leftItems.map(it => `
+          <div style="position:static;display:flex;align-items:center;gap:20px;margin-bottom:18px">
+            <span style="position:static;width:44px;height:44px;border-radius:12px;background:${colors.danger}28;color:${colors.danger};font:900 28px/44px var(--font-display);text-align:center;flex-shrink:0">✕</span>
+            <span style="position:static;font:700 ${fitSize(it, 36, 28, 26)}px/1.25 var(--font-body)">${esc(it)}</span>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="sc-vs" style="left:470px;top:815px;width:140px;height:90px;border-radius:45px;background:${colors.fg};color:${colors.bg};font:900 42px/90px var(--font-display);text-align:center;z-index:2;border:4px solid ${colors.bg}">${esc(vsLabel)}</div>
+
+      <div class="card sc-right" style="left:60px;top:915px;width:960px;height:465px;background:${rightBg};border-color:${colors.accent};padding:34px 40px">
+        <div style="position:static;display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+          <span style="position:static;font:900 44px var(--font-display);color:${colors.accent}">${esc(rightTitle)}</span>
+          <span style="position:static;padding:8px 20px;border-radius:99px;background:${colors.accent};color:${colors.onAccent};font:800 26px var(--font-body)">AFTER</span>
+        </div>
+        ${rightItems.map(it => `
+          <div style="position:static;display:flex;align-items:center;gap:20px;margin-bottom:20px">
+            <span style="position:static;width:44px;height:44px;border-radius:12px;background:${colors.accent};color:${colors.onAccent};font:900 28px/44px var(--font-display);text-align:center;flex-shrink:0">✓</span>
+            <span style="position:static;font:800 ${fitSize(it, 38, 28, 26)}px/1.25 var(--font-body)">${esc(it)}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+
+    return { flashTimes: [tRight] };
+  },
+
+  render(T, _localT, ctx) {
+    const { el } = ctx;
+    const { pr, out, back, set } = window.BR;
+    const { tStart, tLeft, tVs, tRight } = ctx._t;
+
+    set(el.querySelector('.sc-h1'), {
+      opacity: pr(T, tStart + 0.08, 0.25),
+      transform: `translateY(${(1 - out(pr(T, tStart + 0.08, 0.38))) * 50}px)`
+    });
+
+    const pL = pr(T, tLeft, 0.45);
+    set(el.querySelector('.sc-left'), {
+      opacity: pL > 0 ? 1 : 0,
+      transform: `translateX(${(1 - back(pL)) * -220}px)`
+    });
+
+    const pV = pr(T, tVs, 0.35);
+    set(el.querySelector('.sc-vs'), {
+      opacity: pV > 0 ? 1 : 0,
+      transform: `scale(${back(pV)})`
+    });
+
+    const pR = pr(T, tRight, 0.48);
+    set(el.querySelector('.sc-right'), {
+      opacity: pR > 0 ? 1 : 0,
+      transform: `translateX(${(1 - back(pR)) * 220}px)`
+    });
+  }
+});
+
+</script>
+
+<script>
+(() => {
+  const { $, cl, pr, io, lerp, set, vis, applyBrand, get } = window.BR;
+  const BRAND = window.BRAND || {};
+  const TL = window.TIMELINE;
+  const WORDS = window.WORDS || [];
+  const applied = applyBrand(BRAND);
+  const th = applied.theme;
+  const c = applied.colors;
+
+  const accent = c.accent;
+  const danger = c.danger;
+  const secondary = c.secondary;
+  const bg = c.bg;
+  const fg = c.fg;
+  const onAccent = c.on_accent;
+  const muted = c.muted;
+  const card = c.card;
+  const cardBorder = c.card_border;
+  const surfaceAlt = c.surface_alt;
+  const bpm = (TL.audio && TL.audio.bpm) || 120;
+  const beatDur = 60 / bpm;
+
+  // Configure background pattern once per theme
+  const gridEl = $('grid');
+  if (th.bgMode === 'paper_dots') {
+    set(gridEl, {
+      backgroundImage: 'radial-gradient(rgba(22,22,26,0.14) 2px, transparent 2px)',
+      backgroundSize: '42px 42px'
+    });
+  } else if (th.bgMode === 'brutal_grid') {
+    set(gridEl, {
+      backgroundImage: 'linear-gradient(rgba(0,0,0,0.09) 2px, transparent 2px), linear-gradient(90deg, rgba(0,0,0,0.09) 2px, transparent 2px)',
+      backgroundSize: '60px 60px'
+    });
+  } else if (th.bgMode === 'glass_mesh') {
+    set(gridEl, { display: 'none' });
+  } else if (th.bgMode === 'terminal_crt') {
+    set(gridEl, {
+      backgroundImage: 'repeating-linear-gradient(0deg, rgba(57,211,83,0.05) 0px, rgba(57,211,83,0.05) 2px, transparent 2px, transparent 8px)',
+      backgroundSize: '100% 8px'
+    });
+  }
+
+  // Build DOM containers for each scene
+  const cam = $('cam');
+  const instances = TL.scenes.map((sc, idx) => {
+    const el = document.createElement('div');
+    el.className = 'sc';
+    el.id = 'sc_' + idx;
+    cam.appendChild(el);
+    const tpl = get(sc.template);
+    if (!tpl) {
+      el.innerHTML = `<div class="big" style="top:860px;font-size:64px">Missing template: ${sc.template}</div>`;
+      return { el, sc, idx, tpl: null, flashTimes: [] };
+    }
+    const ctx = {
+      el, sc, idx, brand: BRAND, tl: TL, theme: th,
+      colors: { accent, danger, secondary, tertiary: c.tertiary, bg, fg, onAccent, muted, card, cardBorder, surfaceAlt }
+    };
+    const meta = tpl.build(ctx) || {};
+    return { el, sc, idx, tpl, ctx, flashTimes: meta.flashTimes || [] };
+  });
+
+  // Caption grouping (<=3 words, <=16 chars, break on punctuation)
+  const groups = [];
+  {
+    let g = [];
+    for (const w of WORDS) {
+      g.push(w);
+      if (g.length === 3 || /[.!?,]$/.test(w.w) || g.map(x => x.w).join(' ').length > 16) {
+        groups.push(g);
+        g = [];
+      }
+    }
+    if (g.length) groups.push(g);
+  }
+
+  const cuts = TL.scenes.slice(1).map(s => s.start);
+  const allFlashes = instances.flatMap(inst => inst.flashTimes || []);
+
+  window.render = T => {
+    let n = 0;
+    while (n < TL.scenes.length - 1 && T >= TL.scenes[n + 1].start) n++;
+    for (let i = 0; i < instances.length; i++) vis(instances[i].el, i === n);
+
+    const active = instances[n];
+    const isHook = active.sc.template === 'hook';
+
+    // Theme-aware background motion
+    if (th.bgMode === 'blobs_grid' || th.bgMode === 'glass_mesh') {
+      const bc = BRAND.colors || {};
+      const blob1Color = th.bgMode === 'glass_mesh'
+        ? (accent + '2e')
+        : (isHook ? (bc.blob_hook || '#ff2d4d55') : (n === 2 ? (bc.blob_alt || '#6d5cff55') : (bc.blob_primary || (accent + '40'))));
+      const blob2Color = th.bgMode === 'glass_mesh'
+        ? (secondary + '30')
+        : (isHook ? (bc.blob_hook2 || '#ff6a0033') : (bc.blob_secondary || '#12b8a640'));
+
+      set('b1', {
+        display: 'block',
+        left: (-500 + Math.sin(T * .7) * 220) + 'px',
+        top: (-350 + Math.cos(T * .5) * 200) + 'px',
+        background: `radial-gradient(closest-side,${blob1Color},transparent)`
+      });
+      set('b2', {
+        display: 'block',
+        left: (150 + Math.cos(T * .6) * 250) + 'px',
+        top: (900 + Math.sin(T * .8) * 220) + 'px',
+        background: `radial-gradient(closest-side,${blob2Color},transparent)`
+      });
+      if (th.bgMode === 'blobs_grid') {
+        set('grid', { transform: `translate(${(T * 18) % 90}px,${(T * 30) % 90}px)` });
+      }
+    } else if (th.bgMode === 'paper_dots') {
+      set('b1', {
+        display: 'block',
+        left: (-300 + Math.sin(T * .35) * 120) + 'px',
+        top: (-200 + Math.cos(T * .3) * 100) + 'px',
+        background: `radial-gradient(closest-side,${accent}14,transparent)`
+      });
+      set('b2', { display: 'none' });
+      set('grid', { transform: `translate(${(T * 8) % 42}px,${(T * 12) % 42}px)` });
+    } else if (th.bgMode === 'brutal_grid') {
+      set('b1', { display: 'none' });
+      set('b2', { display: 'none' });
+      set('grid', { transform: `translate(0px,${(T * 14) % 60}px)` });
+    } else if (th.bgMode === 'terminal_crt') {
+      set('b1', {
+        display: 'block', left: '-200px', top: '-300px',
+        background: `radial-gradient(closest-side,${accent}18,transparent)`
+      });
+      set('b2', { display: 'none' });
+      set('grid', { transform: `translate(0px,${(T * 24) % 8}px)` });
+    }
+
+    // Subtle beat zoom punch after hook (muted for editorial/brutalist)
+    const beat = (T % beatDur) / beatDur;
+    const punch = (th.name === 'editorial_light' || th.name === 'brutalist') ? 0 : (isHook ? 0 : 0.008);
+    set('cam', { transform: `scale(${1 + punch * Math.pow(1 - beat, 3)})` });
+
+    // Captions
+    let gi = -1;
+    for (let i = 0; i < groups.length; i++) {
+      if (T >= groups[i][0].s - .05) gi = i;
+    }
+    const g = groups[gi];
+    const capEl = $('cap');
+    if (g && T < g[g.length - 1].e + .45) {
+      capEl.innerHTML = g.map(w =>
+        `<span class="${T >= w.s && T < w.e + .06 ? 'on' : ''}">${window.BR.esc(w.w.replace(/[.,]$/, ''))}</span>`
+      ).join(' ');
+    } else {
+      capEl.innerHTML = '';
+    }
+
+    // Theme-aware scene cut transitions
+    const wp = $('wipe').children;
+    const near = cuts.find(s => Math.abs(T - s) < .42);
+    if (near === undefined) {
+      [...wp].forEach(e => { e.style.display = 'none'; });
+    } else if (th.wipeMode === 'diagonal') {
+      const wipeColors = ['#fff', onAccent, accent];
+      [...wp].forEach((e, i) => {
+        const p = io(cl((T - near + .34 - i * .035) / .62));
+        set(e, {
+          display: 'block', left: '-400px', width: '1900px', height: '2300px',
+          top: lerp(2100, -2500, p) + 'px', background: wipeColors[i], transform: 'skewY(-12deg)', opacity: 1
+        });
+      });
+    } else if (th.wipeMode === 'slide') {
+      const wipeColors = [bg, accent, bg];
+      [...wp].forEach((e, i) => {
+        const p = io(cl((T - near + .28 - i * .04) / .52));
+        set(e, {
+          display: 'block', top: '0px', width: '1080px', height: '1920px',
+          left: lerp(1080, -1080, p) + 'px', background: wipeColors[i], transform: 'none', opacity: 1
+        });
+      });
+    } else if (th.wipeMode === 'shutter') {
+      const wipeColors = ['#000000', accent, '#000000'];
+      [...wp].forEach((e, i) => {
+        const p = io(cl((T - near + .22 - i * .03) / .40));
+        set(e, {
+          display: 'block', left: '0px', width: '1080px', height: '1920px',
+          top: lerp(1920, -1920, p) + 'px', background: wipeColors[i], transform: 'none', opacity: 1
+        });
+      });
+    } else if (th.wipeMode === 'dissolve') {
+      const dist = Math.abs(T - near) / 0.25;
+      const op = cl(1 - dist);
+      set(wp[0], {
+        display: 'block', left: '0px', top: '0px', width: '1080px', height: '1920px',
+        background: bg, transform: 'none', opacity: op * 0.85
+      });
+      set(wp[1], { display: 'none' });
+      set(wp[2], { display: 'none' });
+    } else if (th.wipeMode === 'scanline') {
+      const p = io(cl((T - near + .24) / .46));
+      set(wp[0], {
+        display: 'block', left: '0px', width: '1080px', height: '24px',
+        top: lerp(0, 1920, p) + 'px', background: accent, transform: 'none', opacity: 0.9
+      });
+      set(wp[1], {
+        display: 'block', left: '0px', width: '1080px', height: '160px',
+        top: lerp(-160, 1920, p) + 'px', background: bg, transform: 'none', opacity: 0.85
+      });
+      set(wp[2], { display: 'none' });
+    }
+
+    // Flashes (subtle in light/editorial themes)
+    const fl = allFlashes.length ? Math.max(...allFlashes.map(s => T >= s ? 1 - pr(T, s, .25) : 0)) : 0;
+    const flMax = th.polarity === 'light' ? 0.35 : 0.75;
+    set('flash', { opacity: fl * flMax, background: th.polarity === 'light' ? accent : '#fff' });
+
+    // Active scene frame
+    if (active.tpl) {
+      active.tpl.render(T, T - active.sc.start, active.ctx);
+    }
+  };
+
+  window.render(0);
+})();
+</script>

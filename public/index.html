@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BriefReel</title>
+  <meta name="description" content="Turn a short brief and screenshots into a 9:16 vertical demo video with voiceover, animated captions, and procedural themes.">
+  <meta property="og:title" content="BriefReel">
+  <meta property="og:description" content="Turn a short brief and screenshots into a 9:16 vertical demo video with voiceover, animated captions, and procedural themes.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-row">
+        <div class="brand-mark">B</div>
+        <div>
+          <div class="brand-title">BriefReel</div>
+          <div class="brand-sub">9:16 Video Studio</div>
+        </div>
+      </div>
+
+      <button id="btn-new-project" class="btn btn-primary btn-block" type="button">+ New Project</button>
+
+      <div class="nav-label">Projects</div>
+      <div id="project-list" class="project-list"></div>
+
+      <div class="nav-label">Reference</div>
+      <button id="btn-open-registry" class="nav-item" type="button">
+        <span>Templates &amp; Types</span>
+        <span class="badge-count" id="registry-count">10</span>
+      </button>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="topbar-title-group">
+          <h1 id="project-title">Loading…</h1>
+          <span id="project-tagline" class="muted"></span>
+        </div>
+        <div class="topbar-actions">
+          <label class="inline-field">
+            <span>Mode</span>
+            <select id="mode-select">
+              <option value="custom">Custom + Fallback</option>
+              <option value="template">Templates only</option>
+            </select>
+          </label>
+          <label class="inline-field">
+            <span>Theme</span>
+            <select id="theme-select">
+              <option value="auto">auto (procedural)</option>
+            </select>
+          </label>
+          <label class="inline-field">
+            <span>Margins</span>
+            <select id="margin-select" title="Safe margins for platform buttons and captions">
+              <option value="default">Default</option>
+              <option value="tiktok">TikTok</option>
+              <option value="reels">Reels</option>
+              <option value="shorts">Shorts</option>
+            </select>
+          </label>
+          <input id="seed-input" class="input-seed" type="text" placeholder="Seed (optional)" title="Design seed for procedural variation">
+          <button id="btn-shuffle-design" class="btn btn-ghost" type="button">Shuffle Design</button>
+        </div>
+      </header>
+
+      <div id="toast" class="toast hidden" role="status"></div>
+
+      <div class="content-grid">
+        <!-- Left column: Live 9:16 stage player -->
+        <section class="stage-column">
+          <div class="phone-frame" id="phone-frame">
+            <iframe id="stage-iframe" title="BriefReel 9:16 Stage Preview" scrolling="no" sandbox="allow-scripts allow-same-origin"></iframe>
+          </div>
+
+          <div class="player-controls">
+            <button id="btn-play" class="btn btn-accent" type="button">Play</button>
+            <input id="scrubber" type="range" min="0" max="10" step="0.01" value="0" aria-label="Timeline scrubber">
+            <span id="time-readout" class="mono">0.0s / 0.0s</span>
+          </div>
+
+          <div id="scene-pills" class="scene-pills"></div>
+          <div id="design-meta" class="design-meta mono"></div>
+          <audio id="mix-audio" preload="auto"></audio>
+        </section>
+
+        <!-- Right column: Tabs -->
+        <section class="inspector-column">
+          <nav class="tabs" role="tablist">
+            <button class="tab active" data-tab="storyboard" type="button">Storyboard</button>
+            <button class="tab" data-tab="design" type="button">Design</button>
+            <button class="tab" data-tab="docs" type="button">Brief &amp; Facts</button>
+            <button class="tab" data-tab="previews" type="button">Previews</button>
+            <button class="tab" data-tab="export" type="button">Export &amp; Audio</button>
+          </nav>
+
+          <!-- Storyboard tab -->
+          <div id="tab-storyboard" class="tab-panel active">
+            <div class="panel-toolbar">
+              <div class="btn-row">
+                <button id="btn-save-sb" class="btn btn-primary" type="button">Save &amp; Validate</button>
+                <button id="btn-approve-sb" class="btn btn-ghost" type="button">Approve Script</button>
+                <button id="btn-gen-sb" class="btn btn-ghost" type="button">Generate (Gemini)</button>
+                <button id="btn-fact-check" class="btn btn-ghost" type="button">Fact-Check</button>
+                <button id="btn-gen-scenes" class="btn btn-ghost" type="button">Generate Scenes</button>
+              </div>
+              <div class="btn-row">
+                <span id="factcheck-badge" class="pill muted-pill">Fact-check: —</span>
+                <span id="approval-badge" class="pill muted-pill">Draft</span>
+              </div>
+            </div>
+
+            <div id="bundle-hash-line" class="mono muted" style="font-size:11px"></div>
+            <div id="validation-box" class="alert-box hidden"></div>
+            <div id="factcheck-box" class="alert-box hidden"></div>
+            <div id="scene-qa-box" class="alert-box hidden"></div>
+
+            <div id="scenes-view" class="scenes-list"></div>
+
+            <details class="raw-editor">
+              <summary>Edit raw storyboard.json</summary>
+              <textarea id="sb-json-editor" spellcheck="false"></textarea>
+            </details>
+          </div>
+
+          <!-- Design tab -->
+          <div id="tab-design" class="tab-panel">
+            <div class="panel-toolbar">
+              <span class="muted">Customize the look of this video so no two projects look the same.</span>
+              <div class="btn-row">
+                <button id="btn-randomize-look" class="btn btn-ghost" type="button">Randomize Look</button>
+                <button id="btn-reset-look" class="btn btn-ghost" type="button">Reset to Auto</button>
+                <button id="btn-save-look" class="btn btn-primary" type="button">Save Look to Project</button>
+              </div>
+            </div>
+
+            <div class="card-block">
+              <h3>Color Palette</h3>
+              <div id="palette-grid" class="palette-grid"></div>
+              <label class="inline-field" style="margin-top:8px">
+                <span>Custom Accent</span>
+                <input id="design-accent" type="color" value="#d4f47a">
+                <button id="btn-clear-accent" class="btn btn-ghost" type="button" style="padding:4px 8px;font-size:11px">Use Palette Accent</button>
+              </label>
+            </div>
+
+            <div class="card-block">
+              <h3>Layout, Motion &amp; Type</h3>
+              <div class="design-controls-grid">
+                <label class="field-block">
+                  <span>Background Style</span>
+                  <select id="design-bg"></select>
+                </label>
+                <label class="field-block">
+                  <span>Caption Style</span>
+                  <select id="design-cap"></select>
+                </label>
+                <label class="field-block">
+                  <span>Transition / Wipe</span>
+                  <select id="design-wipe"></select>
+                </label>
+                <label class="field-block">
+                  <span>Font Pair</span>
+                  <select id="design-font"></select>
+                </label>
+                <label class="field-block">
+                  <span>Card Style</span>
+                  <select id="design-card"></select>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Brief & Facts tab -->
+          <div id="tab-docs" class="tab-panel">
+            <div class="card-block snapshot-uploader">
+              <div class="panel-toolbar" style="margin-bottom:8px">
+                <div>
+                  <h3 style="margin:0">Tool Snapshots &amp; Brief</h3>
+                  <p class="muted" style="font-size:12px;margin:2px 0 0">Upload screenshots of your tool (PNG, JPG, WebP) and write a brief description.</p>
+                </div>
+                <button id="btn-upload-snapshots" class="btn btn-primary" type="button">Save Snapshots &amp; Brief</button>
+              </div>
+              <label class="field-block" style="margin-bottom:8px">
+                <span>Brief description</span>
+                <textarea id="snapshot-brief-input" rows="3" placeholder="Describe what your tool does, who it's for, and the key workflow shown in the screenshots…"></textarea>
+              </label>
+              <label class="snapshot-drop" id="snapshot-drop">
+                <input id="snapshot-file-input" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+                <span>Choose tool screenshots (or drop images here)</span>
+              </label>
+              <div id="snapshot-preview-strip" class="snapshot-preview-strip"></div>
+            </div>
+
+            <div class="panel-toolbar">
+              <span class="muted">Source files used by the storyboard writer and fact-checker.</span>
+              <button id="btn-save-docs" class="btn btn-ghost" type="button">Save Docs</button>
+            </div>
+            <div class="docs-grid">
+              <label class="field-block">
+                <span>brief.md</span>
+                <textarea id="brief-editor" spellcheck="false"></textarea>
+              </label>
+              <label class="field-block">
+                <span>facts.md</span>
+                <textarea id="facts-editor" spellcheck="false"></textarea>
+              </label>
+            </div>
+            <div id="assets-section" class="assets-section">
+              <h3>Project Assets</h3>
+              <div id="assets-grid" class="assets-grid"></div>
+            </div>
+          </div>
+
+          <!-- Previews tab -->
+          <div id="tab-previews" class="tab-panel">
+            <div class="panel-toolbar">
+              <div class="btn-row">
+                <button id="btn-render-stills" class="btn btn-primary" type="button">Render Cue Stills</button>
+                <button id="btn-run-qa" class="btn btn-ghost" type="button">Run Automated QA</button>
+              </div>
+            </div>
+            <div id="qa-results-box" class="alert-box hidden"></div>
+            <div id="sheet-container" class="sheet-container"></div>
+            <div id="stills-grid" class="stills-grid"></div>
+          </div>
+
+          <!-- Export & Audio tab -->
+          <div id="tab-export" class="tab-panel">
+            <div class="panel-toolbar">
+              <div class="btn-row">
+                <button id="btn-run-voice" class="btn btn-ghost" type="button">Voice</button>
+                <button id="btn-run-timing" class="btn btn-ghost" type="button">Timing</button>
+                <button id="btn-run-audio" class="btn btn-ghost" type="button">Mix Audio</button>
+                <button id="btn-run-export" class="btn btn-primary" type="button">Export MP4</button>
+              </div>
+            </div>
+            <div id="export-blockers-box" class="alert-box hidden"></div>
+            <div class="card-block">
+              <div class="panel-toolbar" style="margin-bottom:8px">
+                <div>
+                  <h3 style="margin:0">Voice &amp; Delivery</h3>
+                  <p class="muted" style="font-size:12px;margin:2px 0 0">Choose a voice persona and natural speaking direction. Audio is studio-mastered automatically.</p>
+                </div>
+                <div class="btn-row">
+                  <button id="btn-save-voice" class="btn btn-ghost" type="button">Save Voice</button>
+                  <button id="btn-regen-voice" class="btn btn-primary" type="button">Regenerate Voice</button>
+                </div>
+              </div>
+              <div class="design-controls-grid">
+                <label class="field-block">
+                  <span>Voice Persona</span>
+                  <select id="voice-persona"></select>
+                </label>
+                <label class="field-block">
+                  <span>Voice Quality</span>
+                  <select id="voice-model"></select>
+                </label>
+                <label class="field-block">
+                  <span>Delivery Style</span>
+                  <select id="voice-style-preset"></select>
+                </label>
+              </div>
+              <label class="field-block" style="margin-top:8px">
+                <span>Custom direction (optional)</span>
+                <input id="voice-custom-style" type="text" placeholder="e.g. Warm, relaxed pace, slight smile, pause briefly before the reveal">
+              </label>
+            </div>
+            <div id="export-video-box" class="card-block"></div>
+            <div id="export-caption-box" class="card-block"></div>
+            <div id="export-audio-box" class="card-block"></div>
+            <div id="usage-log-box" class="card-block"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- New project modal -->
+  <div id="new-project-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-new-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-new-title">New BriefReel Project</h2>
+        <button id="btn-close-modal" class="btn-icon" type="button" aria-label="Close">×</button>
+      </div>
+      <form id="new-project-form" class="form-stack">
+        <label class="field-block">
+          <span>Project Slug</span>
+          <input id="np-slug" type="text" required placeholder="e.g. launch-reel">
+        </label>
+        <label class="field-block">
+          <span>Product Name</span>
+          <input id="np-name" type="text" placeholder="e.g. LaunchReel">
+        </label>
+        <div class="form-row">
+          <label class="field-block">
+            <span>Theme</span>
+            <select id="np-theme">
+              <option value="auto">auto (procedural)</option>
+            </select>
+          </label>
+          <label class="field-block">
+            <span>Video Type</span>
+            <select id="np-type"></select>
+          </label>
+        </div>
+        <label class="field-block">
+          <span>Tagline</span>
+          <input id="np-tagline" type="text" placeholder="Built to move fast.">
+        </label>
+        <label class="field-block">
+          <span>Brief description of your tool</span>
+          <textarea id="np-brief" rows="3" placeholder="What does your tool do and what should viewers notice?"></textarea>
+        </label>
+        <label class="field-block">
+          <span>Tool snapshots (PNG / JPG / WebP)</span>
+          <input id="np-snapshots" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+        </label>
+        <div class="modal-actions">
+          <button id="btn-cancel-modal" class="btn btn-ghost" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Create Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Registry modal -->
+  <div id="registry-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-reg-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h2 id="modal-reg-title">Templates, Themes &amp; Video Types</h2>
+        <button id="btn-close-reg" class="btn-icon" type="button" aria-label="Close">×</button>
+      </div>
+      <div id="registry-content" class="registry-content"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

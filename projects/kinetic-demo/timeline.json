@@ -1,0 +1,152 @@
+{
+  "title": "PulseDock — Local Webhook Inspector",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "total_duration": 27.992,
+  "total_frames": 840,
+  "aligners": [
+    "energy"
+  ],
+  "audio": {
+    "bpm": 124,
+    "mood": "punchy"
+  },
+  "scenes": [
+    {
+      "template": "hook",
+      "voiceover": "Still waiting for cloud webhook logs to refresh while your local build sits stuck?",
+      "headline": "LOGS STUCK...",
+      "tag": "THE OLD WAY",
+      "counter_sub": "refreshing dashboard...",
+      "pain_big": "3 BROKEN",
+      "counter_label": "HOOKS.",
+      "pain_items": [
+        "404",
+        "500",
+        "TIMEOUT"
+      ],
+      "bill_label": "Rate Limit",
+      "bill_status": "BLOCKED",
+      "bill_count": 4,
+      "pain_peak": "AGAIN?",
+      "twist_lead": "THERE'S A",
+      "twist_word": "FASTER WAY!",
+      "cue": "logs",
+      "cues": {
+        "pain": "local",
+        "bills": "build",
+        "forever": "sits",
+        "twist": "stuck"
+      },
+      "index": 0,
+      "start": 0.0,
+      "duration": 5.378,
+      "end": 5.378,
+      "voice_file": "audio/vo_01.wav",
+      "voice_offset": 0.2,
+      "voice_duration": 4.728,
+      "aligner": "energy"
+    },
+    {
+      "template": "product_drop",
+      "voiceover": "Meet PulseDock. One command starts a local webhook inspector right on your machine.",
+      "headline": "PULSEDOCK",
+      "subheadline": "runs on your machine",
+      "window_title": "PulseDock / local :4040",
+      "window_line1": "npx pulsedock",
+      "window_line2": "Listening in 10s.",
+      "drop_prompt": "Waiting for webhook...",
+      "drop_done": "✓ POST /stripe/webhook 200",
+      "file_chip": "⚡ POST /webhook",
+      "badge_line1": "LOCAL FIRST",
+      "badge_line2": "NO ACCOUNT",
+      "cue": "command",
+      "index": 1,
+      "start": 5.378,
+      "duration": 6.098,
+      "end": 11.476,
+      "voice_file": "audio/vo_02.wav",
+      "voice_offset": 5.578,
+      "voice_duration": 5.448,
+      "aligner": "energy"
+    },
+    {
+      "template": "feature_grid",
+      "voiceover": "Get full JSON diffs, one-click payload replay, and zero per-request limits.",
+      "headline": "BUILT FOR DEVS",
+      "tag": "KEY FEATURES",
+      "items": [
+        "10s CLI Setup",
+        "1-Click Replay",
+        "JSON Diffing",
+        "Zero Limits"
+      ],
+      "feature_icons": [
+        "⚡",
+        "🔁",
+        "🔍",
+        "∞"
+      ],
+      "feature_descs": [
+        "Single npx command",
+        "Resend failed hooks",
+        "Inspect headers & body",
+        "No cloud logs or caps"
+      ],
+      "cue": "replay",
+      "index": 2,
+      "start": 11.476,
+      "duration": 6.122,
+      "end": 17.598,
+      "voice_file": "audio/vo_03.wav",
+      "voice_offset": 11.676,
+      "voice_duration": 5.472,
+      "aligner": "energy"
+    },
+    {
+      "template": "split_compare",
+      "voiceover": "No more cloud tunnels or rate limits—just fast local debugging from start to finish.",
+      "headline": "CLOUD VS LOCAL",
+      "left_title": "CLOUD TUNNELS",
+      "right_title": "PULSEDOCK",
+      "left_items": [
+        "Account & token setup",
+        "Per-request rate limits",
+        "Slow dashboard reloads"
+      ],
+      "right_items": [
+        "No account required",
+        "Zero request caps",
+        "Instant local replay"
+      ],
+      "cue": "local",
+      "index": 3,
+      "start": 17.598,
+      "duration": 5.378,
+      "end": 22.976,
+      "voice_file": "audio/vo_04.wav",
+      "voice_offset": 17.798,
+      "voice_duration": 4.728,
+      "aligner": "energy"
+    },
+    {
+      "template": "end_card",
+      "voiceover": "Download PulseDock free at pulsedock dot dev today.",
+      "headline": "START NOW",
+      "product_name": "PulseDock",
+      "logo_text": "P",
+      "cta": "TRY IT FREE.",
+      "subheadline": "pulsedock.dev · Inspect every webhook locally.",
+      "cue": "today",
+      "index": 4,
+      "start": 22.976,
+      "duration": 5.016,
+      "end": 27.992,
+      "voice_file": "audio/vo_05.wav",
+      "voice_offset": 23.176,
+      "voice_duration": 3.216,
+      "aligner": "energy"
+    }
+  ]
+}

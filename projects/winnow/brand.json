@@ -1,0 +1,28 @@
+{
+  "name": "Winnow",
+  "logo_text": "W",
+  "logo": "",
+  "tagline": "Your video stays with you.",
+  "font_display": "Inter Display",
+  "font_body": "Inter",
+  "colors": {
+    "bg": "#060607",
+    "fg": "#ffffff",
+    "accent": "#d4f47a",
+    "on_accent": "#0b0d04",
+    "danger": "#ff4d4d",
+    "secondary": "#8f7bff",
+    "tertiary": "#ff6b4a",
+    "card": "#141417",
+    "card_border": "#2c2c33",
+    "blob_hook": "#ff2d4d55",
+    "blob_hook2": "#ff6a0033",
+    "blob_primary": "#d4f47a40",
+    "blob_alt": "#6d5cff55",
+    "blob_secondary": "#12b8a640"
+  },
+  "audio": {
+    "bpm": 120,
+    "mood": "warm"
+  }
+}

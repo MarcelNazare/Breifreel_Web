@@ -1,0 +1,57 @@
+{
+  "vo_01": {
+    "text": "Long calls bury decisions. Keep every meeting clear with ClipNote.",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-lite-tts",
+    "voice": "Kore",
+    "stylePreset": "conversational",
+    "style": "Warm, natural conversational narrator speaking to one friend, relaxed micro-pauses, varied pitch, subtle enthusiasm, zero robotic cadence, close-mic studio intimacy.",
+    "language": "en-US",
+    "hash": "03a2fed0e1a15cff",
+    "updated_at": "2026-12-29T14:36:19.782Z"
+  },
+  "vo_02": {
+    "text": "Open your Weekly Product Synch recording with a clean visual timeline waveform.",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-lite-tts",
+    "voice": "Kore",
+    "stylePreset": "conversational",
+    "style": "Warm, natural conversational narrator speaking to one friend, relaxed micro-pauses, varied pitch, subtle enthusiasm, zero robotic cadence, close-mic studio intimacy.",
+    "language": "en-US",
+    "hash": "4f6b45a70d6a2d8c",
+    "updated_at": "2026-12-29T14:36:22.436Z"
+  },
+  "vo_03": {
+    "text": "A fifty-eight minute recording with four participants stays organized in one dark-mode dashboard.",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-lite-tts",
+    "voice": "Kore",
+    "stylePreset": "conversational",
+    "style": "Warm, natural conversational narrator speaking to one friend, relaxed micro-pauses, varied pitch, subtle enthusiasm, zero robotic cadence, close-mic studio intimacy.",
+    "language": "en-US",
+    "hash": "c83b6bf47dcd67fd",
+    "updated_at": "2026-12-29T14:36:25.076Z"
+  },
+  "vo_04": {
+    "text": "Review key takeaways, check off action items with assigned owners, and jump through My Notes or Calendar.",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-lite-tts",
+    "voice": "Kore",
+    "stylePreset": "conversational",
+    "style": "Warm, natural conversational narrator speaking to one friend, relaxed micro-pauses, varied pitch, subtle enthusiasm, zero robotic cadence, close-mic studio intimacy.",
+    "language": "en-US",
+    "hash": "d0558e316b7ab7da",
+    "updated_at": "2026-12-29T14:36:35.838Z"
+  },
+  "vo_05": {
+    "text": "ClipNote. Turn meetings into clear next steps.",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-lite-tts",
+    "voice": "Kore",
+    "stylePreset": "conversational",
+    "style": "Warm, natural conversational narrator speaking to one friend, relaxed micro-pauses, varied pitch, subtle enthusiasm, zero robotic cadence, close-mic studio intimacy.",
+    "language": "en-US",
+    "hash": "66c95e1b823aef5f",
+    "updated_at": "2026-12-29T14:37:09.241Z"
+  }
+}

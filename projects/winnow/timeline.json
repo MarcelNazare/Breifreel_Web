@@ -1,0 +1,222 @@
+{
+  "title": "Winnow demo 9x16",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "total_duration": 44.85,
+  "total_frames": 1346,
+  "aligners": [
+    "energy"
+  ],
+  "audio": {
+    "bpm": 120,
+    "mood": "warm"
+  },
+  "scenes": [
+    {
+      "template": "hook",
+      "voiceover": "Uploading a two-hour founder interview to a cloud tool, just to get three mediocre clips, and then paying monthly, forever? That's backwards!",
+      "headline": "UPLOADING…",
+      "tag": "🎙 2-HOUR INTERVIEW",
+      "counter_sub": "still waiting on the cloud…",
+      "pain_big": "3 MEH",
+      "counter_label": "CLIPS.",
+      "pain_items": [
+        "😐",
+        "😐",
+        "😐"
+      ],
+      "bill_label": "Month",
+      "bill_status": "CHARGED",
+      "bill_count": 6,
+      "pain_peak": "FOREVER?",
+      "twist_lead": "THAT'S",
+      "twist_word": "BACKWARDS!",
+      "cue": "three",
+      "cues": {
+        "tag": "two-hour",
+        "pain": "three",
+        "bills": "paying",
+        "forever": "forever",
+        "twist": "that's"
+      },
+      "pause_after": 0.45,
+      "index": 0,
+      "start": 0.0,
+      "duration": 9.66,
+      "end": 9.66,
+      "voice_file": "audio/vo_01.wav",
+      "voice_offset": 0.2,
+      "voice_duration": 9.01,
+      "aligner": "energy"
+    },
+    {
+      "template": "product_drop",
+      "voiceover": "Winnow runs on your own machine! Drop in an episode. Your video never gets uploaded.",
+      "headline": "WINNOW",
+      "subheadline": "runs on YOUR machine",
+      "window_title": "Winnow / studio",
+      "window_line1": "One episode in.",
+      "window_line2": "A month of authority out.",
+      "drop_prompt": "Drop your episode here",
+      "drop_done": "✓ Loaded from your disk",
+      "file_chip": "🎬 episode-42.mp4",
+      "badge_line1": "VIDEO NEVER",
+      "badge_line2": "UPLOADED",
+      "cue": "drop",
+      "cues": {
+        "drop": "drop",
+        "badge": "video"
+      },
+      "pause_after": 1.8,
+      "index": 1,
+      "start": 9.66,
+      "duration": 6.77,
+      "end": 16.43,
+      "voice_file": "audio/vo_02.wav",
+      "voice_offset": 9.86,
+      "voice_duration": 4.77,
+      "aligner": "energy"
+    },
+    {
+      "template": "ranked_list",
+      "voiceover": "It transcribes right on your laptop. Then AI reads the transcript and pulls up to ten of your strongest authority moments. Contrarian takes, frameworks, proof! All ranked by inbound potential.",
+      "headline": "YOUR BEST",
+      "subheadline": "MOMENTS",
+      "scan_title": "TRANSCRIBED",
+      "scan_sub": "ON YOUR LAPTOP",
+      "scan_badge": "✨ AI scoring",
+      "scan_lines": [
+        "Most teams report volume and stop there.",
+        "But a number without context can mislead.",
+        "Here's the framework we use with clients:",
+        "compare, explain, then decide.",
+        "One client changed one metric…",
+        "…and the whole conversation shifted."
+      ],
+      "items": [
+        "Why Volume Context Matters",
+        "Building Dynamic Metric Parameters",
+        "Turning Visuals Into Filters",
+        "Data Modeling That Flexes",
+        "Handling Long-Tail Categories"
+      ],
+      "scores": [
+        94,
+        93,
+        92,
+        91,
+        90
+      ],
+      "badges": [
+        {
+          "label": "🔥 CONTRARIAN TAKES",
+          "color": "#ff6b4a",
+          "rot": -6
+        },
+        {
+          "label": "🧩 FRAMEWORKS",
+          "color": "#8f7bff",
+          "rot": 4
+        },
+        {
+          "label": "📈 PROOF",
+          "color": "#d4f47a",
+          "rot": -3
+        }
+      ],
+      "hero_title": "RANKED BY",
+      "hero_sub": "INBOUND POTENTIAL",
+      "hero_score": 94,
+      "hero_caption": "#1 · Why Volume Context Matters",
+      "cue": "ranked",
+      "cues": {
+        "scan": "AI",
+        "list": "pulls",
+        "badges": "Contrarian",
+        "badge_words": [
+          "Contrarian",
+          "frameworks",
+          "proof"
+        ],
+        "hero": "All"
+      },
+      "pause_after": 1.2,
+      "index": 2,
+      "start": 16.43,
+      "duration": 13.46,
+      "end": 29.89,
+      "voice_file": "audio/vo_03.wav",
+      "voice_offset": 16.63,
+      "voice_duration": 12.06,
+      "aligner": "energy"
+    },
+    {
+      "template": "reframe",
+      "voiceover": "Reframe to vertical, burn in the captions, and export the whole batch! No upload queues. No per-minute credits.",
+      "headline": "REFRAME.",
+      "phase_titles": [
+        "REFRAME.",
+        "CAPTION.",
+        "EXPORT."
+      ],
+      "caption_words": [
+        "CONTEXT",
+        "BEATS",
+        "VOLUME"
+      ],
+      "clip_count": 9,
+      "clip_prefix": "CLIP",
+      "no_items": [
+        [
+          "NO UPLOAD",
+          "QUEUES"
+        ],
+        [
+          "NO PER-MINUTE",
+          "CREDITS"
+        ]
+      ],
+      "footnote": "Illustrative clips",
+      "cue": "reframe",
+      "cues": {
+        "reframe": "reframe",
+        "caption": "burn",
+        "export": "export",
+        "no1": "queues",
+        "no2": "per-minute"
+      },
+      "pause_after": 1.9,
+      "index": 3,
+      "start": 29.89,
+      "duration": 8.51,
+      "end": 38.4,
+      "voice_file": "audio/vo_04.wav",
+      "voice_offset": 30.09,
+      "voice_duration": 6.41,
+      "aligner": "energy"
+    },
+    {
+      "template": "end_card",
+      "voiceover": "Your podcast is already a sales asset! Buy Winnow once, and keep it on your desk.",
+      "headline": "BUY ONCE.",
+      "product_name": "Winnow",
+      "logo_text": "W",
+      "cta": "BUY ONCE.",
+      "subheadline": "Your video stays with you.",
+      "cue": "buy",
+      "cues": {
+        "cta": "buy"
+      },
+      "pause_after": 2.2,
+      "index": 4,
+      "start": 38.4,
+      "duration": 6.45,
+      "end": 44.85,
+      "voice_file": "audio/vo_05.wav",
+      "voice_offset": 38.6,
+      "voice_duration": 4.65,
+      "aligner": "energy"
+    }
+  ]
+}

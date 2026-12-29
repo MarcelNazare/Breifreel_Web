@@ -1,0 +1,27 @@
+{
+  "vo_01": {
+    "text": "Inviting a creepy bot into every client call, just to get three vague bullets, and still paying every single seat? Stop that!",
+    "provider": "sapi",
+    "hash": "2c85afea85f7dcbd"
+  },
+  "vo_02": {
+    "text": "NotePulse runs right on your desktop. Drop in any call recording and keep it private.",
+    "provider": "sapi",
+    "hash": "f5d8c936d28c7515"
+  },
+  "vo_03": {
+    "text": "It flags every decision, owner, and deadline, all ranked by urgency so you know what ships first.",
+    "provider": "sapi",
+    "hash": "956ea1baaef51816"
+  },
+  "vo_04": {
+    "text": "Export straight to Markdown or drop it into Slack! No meeting bots. No monthly seat fees.",
+    "provider": "sapi",
+    "hash": "75074fa1cc44d504"
+  },
+  "vo_05": {
+    "text": "Every decision, zero meeting bots. Download NotePulse free for Mac and Windows.",
+    "provider": "sapi",
+    "hash": "0c8e10d8dd83ba49"
+  }
+}

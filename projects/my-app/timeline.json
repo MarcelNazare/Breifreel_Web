@@ -1,0 +1,125 @@
+{
+  "title": "Pulseboard Async Standups Demo",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "total_duration": 36.32,
+  "total_frames": 1090,
+  "aligners": [
+    "energy"
+  ],
+  "audio": {
+    "bpm": 122,
+    "mood": "bright"
+  },
+  "scenes": [
+    {
+      "template": "hook",
+      "voiceover": "Still sitting through daily status meetings? Check-ins shouldn't break your engineering flow.",
+      "headline": "End Status Meetings",
+      "cue": "flow",
+      "tag": "DAILY STANDUPS",
+      "twist_lead": "Check in in",
+      "twist_word": "60 Seconds",
+      "pain_items": [
+        "Long status meetings",
+        "Lost focus blocks",
+        "Scattered updates"
+      ],
+      "index": 0,
+      "start": 0.0,
+      "duration": 6.194,
+      "end": 6.194,
+      "voice_file": "audio/vo_01.wav",
+      "voice_offset": 0.2,
+      "voice_duration": 5.544,
+      "aligner": "energy"
+    },
+    {
+      "template": "product_drop",
+      "voiceover": "Meet Pulseboard. Check in under sixty seconds, and automatically pull completed tasks from GitHub, Linear, and Jira.",
+      "headline": "Ship Updates",
+      "cue": "sixty",
+      "asset": "Gemini_Generated_Image (6).jpeg",
+      "window_title": "Pulseboard Feed",
+      "badge_line1": "GitHub & Linear",
+      "badge_line2": "Auto task sync",
+      "items": [
+        "Under 60 second check-ins",
+        "Pulls from GitHub & Linear",
+        "Posts to Slack and Discord"
+      ],
+      "index": 1,
+      "start": 6.194,
+      "duration": 7.778,
+      "end": 13.972,
+      "voice_file": "audio/vo_02.wav",
+      "voice_offset": 6.394,
+      "voice_duration": 7.128,
+      "aligner": "energy"
+    },
+    {
+      "template": "ranked_list",
+      "voiceover": "All updates, blockers, and shipped links roll directly into one searchable visual team feed with zero formatting.",
+      "headline": "One Team Feed",
+      "cue": "searchable",
+      "scan_title": "Feed Sync",
+      "scan_badge": "AUTOMATED",
+      "items": [
+        "Member updates & blockers",
+        "Shipped links automatically",
+        "Zero manual formatting"
+      ],
+      "hero_title": "Searchable",
+      "hero_score": "100%",
+      "hero_caption": "Zero manual formatting",
+      "index": 2,
+      "start": 13.972,
+      "duration": 6.914,
+      "end": 20.886,
+      "voice_file": "audio/vo_03.wav",
+      "voice_offset": 14.172,
+      "voice_duration": 6.264,
+      "aligner": "energy"
+    },
+    {
+      "template": "reframe",
+      "voiceover": "Offline-first with end-to-end encryption. Plus, no per-seat pricing—just a flat eight dollars a month after five members.",
+      "headline": "No Per-Seat Cost",
+      "cue": "eight",
+      "asset": "Gemini_Generated_Image (7).jpeg",
+      "no_items": [
+        "NO Per-Seat Pricing",
+        "NO Status Meetings",
+        "NO Manual Formatting"
+      ],
+      "footnote": "Free for teams up to 5 members",
+      "index": 3,
+      "start": 20.886,
+      "duration": 8.522,
+      "end": 29.408,
+      "voice_file": "audio/vo_04.wav",
+      "voice_offset": 21.086,
+      "voice_duration": 7.872,
+      "aligner": "energy"
+    },
+    {
+      "template": "end_card",
+      "voiceover": "Start your free fourteen-day workspace at pulseboard dot app. No credit card required.",
+      "headline": "Ship Updates Fast",
+      "cue": "workspace",
+      "product_name": "Pulseboard",
+      "logo_text": "P",
+      "cta": "Start Free 14-Day Workspace",
+      "subheadline": "pulseboard.app • No card required",
+      "index": 4,
+      "start": 29.408,
+      "duration": 6.912,
+      "end": 36.32,
+      "voice_file": "audio/vo_05.wav",
+      "voice_offset": 29.608,
+      "voice_duration": 5.112,
+      "aligner": "energy"
+    }
+  ]
+}

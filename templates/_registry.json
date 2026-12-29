@@ -1,0 +1,204 @@
+{
+  "version": 2,
+  "canvas": { "width": 1080, "height": 1920, "fps": 30 },
+  "themes": {
+    "kinetic_dark": "High-energy dark canvas with glowing blobs, moving grid, stroked neon captions, and diagonal wipes.",
+    "editorial_light": "Warm paper cream canvas, serif display type, crisp borders, subtle dot texture, and clean slide transitions.",
+    "brutalist": "Stark high-contrast canvas, heavy black borders, hard offset drop shadows, bold yellow/black blocks, and shutter wipes.",
+    "glass_minimal": "Deep slate aurora mesh, frosted glass blur cards, refined rounded type, and smooth dissolve transitions.",
+    "terminal_dev": "Developer CRT terminal aesthetic, monospace typography, scanline grid, and matrix-green command captions."
+  },
+  "video_types": {
+    "product_demo": {
+      "description": "SaaS/app product launch or feature demo (problem -> product reveal -> proof/features -> transformation -> CTA).",
+      "recommended_arc": ["hook", "product_drop", "ranked_list", "reframe", "end_card"],
+      "example_arcs": [
+        ["hook", "product_drop", "feature_grid", "split_compare", "end_card"],
+        ["hook", "product_drop", "ranked_list", "reframe", "end_card"]
+      ]
+    },
+    "explainer": {
+      "description": "Educational how-it-works or tutorial video breaking down a concept or workflow step by step.",
+      "recommended_arc": ["big_stat", "steps_flow", "feature_grid", "quote_card", "end_card"],
+      "example_arcs": [
+        ["big_stat", "steps_flow", "split_compare", "end_card"],
+        ["hook", "steps_flow", "feature_grid", "big_stat", "end_card"]
+      ]
+    },
+    "listicle": {
+      "description": "Top-N, ranked insights, or quick tips countdown.",
+      "recommended_arc": ["big_stat", "ranked_list", "feature_grid", "end_card"],
+      "example_arcs": [
+        ["hook", "ranked_list", "feature_grid", "end_card"],
+        ["big_stat", "ranked_list", "quote_card", "end_card"]
+      ]
+    },
+    "comparison": {
+      "description": "Before vs After, Old Way vs New Way, or Us vs Them side-by-side comparison.",
+      "recommended_arc": ["hook", "split_compare", "big_stat", "product_drop", "end_card"],
+      "example_arcs": [
+        ["hook", "split_compare", "big_stat", "end_card"],
+        ["big_stat", "split_compare", "feature_grid", "end_card"]
+      ]
+    },
+    "case_study": {
+      "description": "Customer proof, ROI story, or metric-driven testimonial.",
+      "recommended_arc": ["big_stat", "quote_card", "steps_flow", "big_stat", "end_card"],
+      "example_arcs": [
+        ["big_stat", "quote_card", "split_compare", "end_card"],
+        ["quote_card", "steps_flow", "big_stat", "end_card"]
+      ]
+    },
+    "announcement": {
+      "description": "Fast, punchy feature drop, changelog, or launch teaser.",
+      "recommended_arc": ["big_stat", "product_drop", "feature_grid", "end_card"],
+      "example_arcs": [
+        ["big_stat", "product_drop", "feature_grid", "end_card"],
+        ["hook", "feature_grid", "end_card"]
+      ]
+    }
+  },
+  "templates": {
+    "hook": {
+      "file": "hook.js",
+      "description": "High-energy problem/pain hook with 3-4 rapid visual beats (counter/progress, meh items, stacked pain cards, punchline twist).",
+      "max_headline_chars": 24,
+      "max_item_chars": 34,
+      "max_items": 6,
+      "fields": {
+        "required": ["template", "voiceover", "headline"],
+        "optional": [
+          "tag", "subheadline", "counter_label", "counter_sub", "pain_big",
+          "pain_items", "pain_peak", "bill_label", "bill_status", "bill_count",
+          "twist_lead", "twist_word", "cue", "cues", "asset"
+        ]
+      }
+    },
+    "product_drop": {
+      "file": "product_drop.js",
+      "description": "Hero reveal of the product inside a tilted studio laptop frame (or displaying a real screenshot asset), with a drop-in file chip, pulse ring, and trust badge.",
+      "max_headline_chars": 18,
+      "max_item_chars": 36,
+      "max_items": 3,
+      "fields": {
+        "required": ["template", "voiceover", "headline"],
+        "optional": [
+          "subheadline", "window_title", "window_line1", "window_line2",
+          "drop_prompt", "drop_done", "file_chip", "badge_line1", "badge_line2",
+          "asset", "cue", "cues"
+        ]
+      }
+    },
+    "ranked_list": {
+      "file": "ranked_list.js",
+      "description": "Waveform/processing lines with AI scan bar, ranked score cards, tilted category badges, and a hero radial score gauge.",
+      "max_headline_chars": 22,
+      "max_item_chars": 36,
+      "max_items": 6,
+      "fields": {
+        "required": ["template", "voiceover", "headline"],
+        "optional": [
+          "subheadline", "scan_title", "scan_sub", "scan_badge", "scan_lines",
+          "items", "scores", "badges", "hero_title", "hero_sub", "hero_score",
+          "hero_caption", "asset", "cue", "cues"
+        ]
+      }
+    },
+    "reframe": {
+      "file": "reframe.js",
+      "description": "Landscape-to-vertical reframe animation (uses real screenshot asset or built-in speaker SVG), live caption burn-in preview, batch clip grid, and bold 'NO X' strikethrough statements.",
+      "max_headline_chars": 18,
+      "max_item_chars": 28,
+      "max_items": 4,
+      "fields": {
+        "required": ["template", "voiceover", "headline"],
+        "optional": [
+          "phase_titles", "caption_words", "clip_count", "clip_prefix",
+          "no_items", "footnote", "asset", "cue", "cues"
+        ]
+      }
+    },
+    "big_stat": {
+      "file": "big_stat.js",
+      "description": "Giant animated hero metric/counter with progress bar and up to 3 supporting metric pills. Great for hooks, ROI proof, or surprising facts.",
+      "max_headline_chars": 24,
+      "max_item_chars": 36,
+      "max_items": 3,
+      "fields": {
+        "required": ["template", "voiceover", "headline"],
+        "optional": [
+          "tag", "subheadline", "stat_value", "stat_label", "bar_pct",
+          "bar_label", "items", "cue", "cues", "asset"
+        ]
+      }
+    },
+    "steps_flow": {
+      "file": "steps_flow.js",
+      "description": "3-4 sequential numbered steps with animated connector line and active step highlight. Ideal for explainers, tutorials, and workflows.",
+      "max_headline_chars": 24,
+      "max_item_chars": 36,
+      "max_items": 4,
+      "fields": {
+        "required": ["template", "voiceover", "headline"],
+        "optional": [
+          "tag", "subheadline", "items", "step_descs", "cue", "cues"
+        ]
+      }
+    },
+    "split_compare": {
+      "file": "split_compare.js",
+      "description": "Before vs After / Old Way vs New Way comparison cards with animated VS badge and cross/check markers.",
+      "max_headline_chars": 22,
+      "max_item_chars": 36,
+      "max_items": 3,
+      "fields": {
+        "required": ["template", "voiceover", "headline"],
+        "optional": [
+          "subheadline", "left_title", "right_title", "vs_label",
+          "left_items", "right_items", "cue", "cues"
+        ]
+      }
+    },
+    "feature_grid": {
+      "file": "feature_grid.js",
+      "description": "2x2 grid or 3-row showcase of key features/takeaways with icon badges, descriptions, and optional hero screenshot.",
+      "max_headline_chars": 24,
+      "max_item_chars": 28,
+      "max_items": 4,
+      "fields": {
+        "required": ["template", "voiceover", "headline"],
+        "optional": [
+          "tag", "subheadline", "items", "feature_icons", "feature_descs",
+          "asset", "cue", "cues"
+        ]
+      }
+    },
+    "quote_card": {
+      "file": "quote_card.js",
+      "description": "Editorial quote or customer testimonial card with oversized quote mark, accent bar, author avatar, and rating/badge.",
+      "max_headline_chars": 80,
+      "max_item_chars": 40,
+      "max_items": 2,
+      "fields": {
+        "required": ["template", "voiceover", "headline"],
+        "optional": [
+          "tag", "subheadline", "quote", "author", "author_role",
+          "badge", "cue", "cues"
+        ]
+      }
+    },
+    "end_card": {
+      "file": "end_card.js",
+      "description": "Brand closing card with rotating orbit ring, logo mark burst particles, product name, bold call-to-action, and supporting tagline.",
+      "max_headline_chars": 20,
+      "max_item_chars": 40,
+      "max_items": 2,
+      "fields": {
+        "required": ["template", "voiceover", "headline"],
+        "optional": [
+          "product_name", "logo_text", "cta", "subheadline", "asset", "cue", "cues"
+        ]
+      }
+    }
+  }
+}

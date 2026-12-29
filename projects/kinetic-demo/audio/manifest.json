@@ -1,0 +1,27 @@
+{
+  "vo_01": {
+    "text": "Still waiting for cloud webhook logs to refresh while your local build sits stuck?",
+    "provider": "edge",
+    "hash": "a8e6379f4eef3548"
+  },
+  "vo_02": {
+    "text": "Meet PulseDock. One command starts a local webhook inspector right on your machine.",
+    "provider": "edge",
+    "hash": "b7b944a1c0099bef"
+  },
+  "vo_03": {
+    "text": "Get full JSON diffs, one-click payload replay, and zero per-request limits.",
+    "provider": "edge",
+    "hash": "c2bebd93c1108aa1"
+  },
+  "vo_04": {
+    "text": "No more cloud tunnels or rate limits—just fast local debugging from start to finish.",
+    "provider": "edge",
+    "hash": "ad88c32d6e93caf9"
+  },
+  "vo_05": {
+    "text": "Download PulseDock free at pulsedock dot dev today.",
+    "provider": "edge",
+    "hash": "07ea761f5d7349d9"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "vo_02": {
+    "text": "Meet Pulseboard. Check in under sixty seconds, and automatically pull completed tasks from GitHub, Linear, and Jira.",
+    "provider": "edge",
+    "hash": "871377dfaea90548"
+  },
+  "vo_03": {
+    "text": "All updates, blockers, and shipped links roll directly into one searchable visual team feed with zero formatting.",
+    "provider": "edge",
+    "hash": "90333e124d4e5c26"
+  },
+  "vo_04": {
+    "text": "Offline-first with end-to-end encryption. Plus, no per-seat pricing—just a flat eight dollars a month after five members.",
+    "provider": "edge",
+    "hash": "bec31b322224c0a3"
+  },
+  "vo_05": {
+    "text": "Start your free fourteen-day workspace at pulseboard dot app. No credit card required.",
+    "provider": "edge",
+    "hash": "ca8cab27d5d10a5a"
+  }
+}

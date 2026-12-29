@@ -1,0 +1,70 @@
+{
+  "ok": false,
+  "issues": [
+    {
+      "scene": 0,
+      "field": "caption",
+      "claim": "Inspect and replay every payload locally in under 10 seconds",
+      "reason": "VERIFIED FACTS states that setup takes under 10 seconds and that PulseDock replays failed webhook payloads in one click, not that inspecting and replaying every payload happens in under 10 seconds."
+    },
+    {
+      "scene": 2,
+      "field": "window_title",
+      "claim": "PulseDock / local :4040",
+      "reason": "VERIFIED FACTS does not mention port :4040."
+    },
+    {
+      "scene": 3,
+      "field": "items[3]",
+      "claim": "Zero Limits",
+      "reason": "VERIFIED FACTS only supports zero per-request limits, not zero limits of every kind."
+    },
+    {
+      "scene": 4,
+      "field": "left_items[0]",
+      "claim": "Account & token setup",
+      "reason": "VERIFIED FACTS does not mention token setup or make claims about cloud tunnel setup requirements."
+    },
+    {
+      "scene": 4,
+      "field": "left_items[1]",
+      "claim": "Per-request rate limits",
+      "reason": "VERIFIED FACTS only states that PulseDock has zero per-request limits and does not verify claims about cloud tunnels having per-request rate limits."
+    },
+    {
+      "scene": 4,
+      "field": "left_items[2]",
+      "claim": "Slow dashboard reloads",
+      "reason": "VERIFIED FACTS does not support this comparison claim about cloud tunnel dashboard reload speed."
+    },
+    {
+      "scene": 4,
+      "field": "right_items[2]",
+      "claim": "Instant local replay",
+      "reason": "VERIFIED FACTS states PulseDock replays failed webhook payloads in one click, not that replay is instant."
+    },
+    {
+      "scene": 5,
+      "field": "voiceover",
+      "claim": "Download PulseDock free",
+      "reason": "VERIFIED FACTS specifies running PulseDock with a single CLI command (npx pulsedock) rather than downloading it, and states it is free specifically for local development."
+    },
+    {
+      "scene": 5,
+      "field": "voiceover",
+      "claim": "pulsedock dot dev",
+      "reason": "VERIFIED FACTS does not mention the website or URL pulsedock.dev."
+    },
+    {
+      "scene": 5,
+      "field": "subheadline",
+      "claim": "pulsedock.dev",
+      "reason": "VERIFIED FACTS does not mention the website or URL pulsedock.dev."
+    }
+  ],
+  "bundle_hash": "20cba9131270aca4a4fe2852a3fe48b6d7b72270004baf2eeeac0d775ff80ed8",
+  "storyboard_hash": "e8d7b1e2dc44da88ee60adba62ee5ef6a82fb4c1972f166f5b7a02656b903d89",
+  "facts_hash": "0999102fc6b93d6fab82879840f1a04882a5f721c3e48db6ab9ba6fd602155e5",
+  "checked_at": "2026-12-29T14:38:19.040Z",
+  "checked_fields_count": 58
+}

@@ -1,0 +1,28 @@
+{
+  "name": "NotePulse",
+  "logo_text": "N",
+  "logo": "",
+  "tagline": "Every decision. Zero meeting bots.",
+  "font_display": "Inter Display",
+  "font_body": "Inter",
+  "colors": {
+    "bg": "#07090f",
+    "fg": "#f4f7ff",
+    "accent": "#3ef2c6",
+    "on_accent": "#041210",
+    "danger": "#ff4d6d",
+    "secondary": "#6c7dff",
+    "tertiary": "#ffb347",
+    "card": "#111622",
+    "card_border": "#263046",
+    "blob_hook": "#ff4d6d4d",
+    "blob_hook2": "#6c7dff33",
+    "blob_primary": "#3ef2c63b",
+    "blob_alt": "#6c7dff50",
+    "blob_secondary": "#ffb34733"
+  },
+  "audio": {
+    "bpm": 124,
+    "mood": "punchy"
+  }
+}

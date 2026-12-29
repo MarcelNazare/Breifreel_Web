@@ -1,0 +1,131 @@
+{
+  "title": "Winnow demo 9x16",
+  "caption": "Your podcast is already a sales asset. Winnow transcribes locally, ranks up to 10 authority moments by inbound potential, and exports vertical captioned clips with zero upload queues or monthly fees. #Winnow #Podcasting #ContentMarketing #LocalAI",
+  "scenes": [
+    {
+      "template": "hook",
+      "voiceover": "Uploading a two-hour founder interview to a cloud tool, just to get three mediocre clips, and then paying monthly, forever? That's backwards!",
+      "headline": "UPLOADING…",
+      "tag": "🎙 2-HOUR INTERVIEW",
+      "counter_sub": "still waiting on the cloud…",
+      "pain_big": "3 MEH",
+      "counter_label": "CLIPS.",
+      "pain_items": ["😐", "😐", "😐"],
+      "bill_label": "Month",
+      "bill_status": "CHARGED",
+      "bill_count": 6,
+      "pain_peak": "FOREVER?",
+      "twist_lead": "THAT'S",
+      "twist_word": "BACKWARDS!",
+      "cue": "three",
+      "cues": {
+        "tag": "two-hour",
+        "pain": "three",
+        "bills": "paying",
+        "forever": "forever",
+        "twist": "that's"
+      },
+      "pause_after": 0.45
+    },
+    {
+      "template": "product_drop",
+      "voiceover": "Winnow runs on your own machine! Drop in an episode. Your video never gets uploaded.",
+      "headline": "WINNOW",
+      "subheadline": "runs on YOUR machine",
+      "window_title": "Winnow / studio",
+      "window_line1": "One episode in.",
+      "window_line2": "A month of authority out.",
+      "drop_prompt": "Drop your episode here",
+      "drop_done": "✓ Loaded from your disk",
+      "file_chip": "🎬 episode-42.mp4",
+      "badge_line1": "VIDEO NEVER",
+      "badge_line2": "UPLOADED",
+      "cue": "drop",
+      "cues": {
+        "drop": "drop",
+        "badge": "video"
+      },
+      "pause_after": 1.8
+    },
+    {
+      "template": "ranked_list",
+      "voiceover": "It transcribes right on your laptop. Then AI reads the transcript and pulls up to ten of your strongest authority moments. Contrarian takes, frameworks, proof! All ranked by inbound potential.",
+      "headline": "YOUR BEST",
+      "subheadline": "MOMENTS",
+      "scan_title": "TRANSCRIBED",
+      "scan_sub": "ON YOUR LAPTOP",
+      "scan_badge": "✨ AI scoring",
+      "scan_lines": [
+        "Most teams report volume and stop there.",
+        "But a number without context can mislead.",
+        "Here's the framework we use with clients:",
+        "compare, explain, then decide.",
+        "One client changed one metric…",
+        "…and the whole conversation shifted."
+      ],
+      "items": [
+        "Why Volume Context Matters",
+        "Building Dynamic Metric Parameters",
+        "Turning Visuals Into Filters",
+        "Data Modeling That Flexes",
+        "Handling Long-Tail Categories"
+      ],
+      "scores": [94, 93, 92, 91, 90],
+      "badges": [
+        { "label": "🔥 CONTRARIAN TAKES", "color": "#ff6b4a", "rot": -6 },
+        { "label": "🧩 FRAMEWORKS", "color": "#8f7bff", "rot": 4 },
+        { "label": "📈 PROOF", "color": "#d4f47a", "rot": -3 }
+      ],
+      "hero_title": "RANKED BY",
+      "hero_sub": "INBOUND POTENTIAL",
+      "hero_score": 94,
+      "hero_caption": "#1 · Why Volume Context Matters",
+      "cue": "ranked",
+      "cues": {
+        "scan": "AI",
+        "list": "pulls",
+        "badges": "Contrarian",
+        "badge_words": ["Contrarian", "frameworks", "proof"],
+        "hero": "All"
+      },
+      "pause_after": 1.2
+    },
+    {
+      "template": "reframe",
+      "voiceover": "Reframe to vertical, burn in the captions, and export the whole batch! No upload queues. No per-minute credits.",
+      "headline": "REFRAME.",
+      "phase_titles": ["REFRAME.", "CAPTION.", "EXPORT."],
+      "caption_words": ["CONTEXT", "BEATS", "VOLUME"],
+      "clip_count": 9,
+      "clip_prefix": "CLIP",
+      "no_items": [
+        ["NO UPLOAD", "QUEUES"],
+        ["NO PER-MINUTE", "CREDITS"]
+      ],
+      "footnote": "Illustrative clips",
+      "cue": "reframe",
+      "cues": {
+        "reframe": "reframe",
+        "caption": "burn",
+        "export": "export",
+        "no1": "queues",
+        "no2": "per-minute"
+      },
+      "pause_after": 1.9
+    },
+    {
+      "template": "end_card",
+      "voiceover": "Your podcast is already a sales asset! Buy Winnow once, and keep it on your desk.",
+      "headline": "BUY ONCE.",
+      "product_name": "Winnow",
+      "logo_text": "W",
+      "cta": "BUY ONCE.",
+      "subheadline": "Your video stays with you.",
+      "cue": "buy",
+      "cues": {
+        "cta": "buy"
+      },
+      "pause_after": 2.2
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "title": "NotePulse Demo 9x16",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "total_duration": 37.08,
+  "total_frames": 1112,
+  "aligners": [
+    "energy"
+  ],
+  "audio": {
+    "bpm": 124,
+    "mood": "punchy"
+  },
+  "scenes": [
+    {
+      "template": "hook",
+      "voiceover": "Inviting a creepy bot into every client call, just to get three vague bullets, and still paying every single seat? Stop that!",
+      "headline": "BOT JOINING…",
+      "tag": "🤖 60-MIN CALL",
+      "counter_sub": "still taking awkward notes…",
+      "pain_big": "3 VAGUE",
+      "counter_label": "BULLETS.",
+      "pain_items": [
+        "?",
+        "...",
+        "zzz"
+      ],
+      "bill_label": "Seat",
+      "bill_status": "BILLED",
+      "bill_count": 5,
+      "pain_peak": "PER SEAT?",
+      "twist_lead": "STOP",
+      "twist_word": "DOING THAT!",
+      "cue": "three",
+      "cues": {
+        "pain": "three",
+        "bills": "paying",
+        "forever": "seat",
+        "twist": "stop"
+      },
+      "index": 0,
+      "start": 0.0,
+      "duration": 8.92,
+      "end": 8.92,
+      "voice_file": "audio/vo_01.wav",
+      "voice_offset": 0.2,
+      "voice_duration": 8.27,
+      "aligner": "energy"
+    },
+    {
+      "template": "product_drop",
+      "voiceover": "NotePulse runs right on your desktop. Drop in any call recording and keep it private.",
+      "headline": "NOTEPULSE",
+      "subheadline": "runs on your desktop",
+      "window_title": "NotePulse / inbox",
+      "file_chip": "🎙 q4-kickoff.m4a",
+      "badge_line1": "NO MEETING",
+      "badge_line2": "BOTS EVER",
+      "asset": "dashboard.png",
+      "cue": "drop",
+      "cues": {
+        "drop": "drop",
+        "badge": "private"
+      },
+      "index": 1,
+      "start": 8.92,
+      "duration": 6.209,
+      "end": 15.129,
+      "voice_file": "audio/vo_02.wav",
+      "voice_offset": 9.12,
+      "voice_duration": 5.559,
+      "aligner": "energy"
+    },
+    {
+      "template": "ranked_list",
+      "voiceover": "It flags every decision, owner, and deadline, all ranked by urgency so you know what ships first.",
+      "headline": "CLEAR NEXT",
+      "subheadline": "STEPS",
+      "scan_title": "SUMMARIZED",
+      "scan_sub": "IN SECONDS",
+      "scan_badge": "⚡ Urgency rank",
+      "scan_lines": [
+        "Alex owns the pricing page update.",
+        "Ship onboarding fix before Friday.",
+        "Move pilot call to Tuesday 10am.",
+        "Legal approved the draft SLA.",
+        "Send recap to client Slack channel."
+      ],
+      "items": [
+        "Ship onboarding fix Friday",
+        "Send pricing page update",
+        "Share recap in client Slack",
+        "Confirm Tuesday pilot slot",
+        "Archive Q3 kickoff notes"
+      ],
+      "scores": [
+        96,
+        91,
+        88,
+        84,
+        72
+      ],
+      "badges": [
+        {
+          "label": "🎯 DECISIONS",
+          "color": "#ffb347",
+          "rot": -5
+        },
+        {
+          "label": "👤 OWNERS",
+          "color": "#6c7dff",
+          "rot": 4
+        },
+        {
+          "label": "⏰ DEADLINES",
+          "color": "#3ef2c6",
+          "rot": -3
+        }
+      ],
+      "hero_title": "RANKED BY",
+      "hero_sub": "URGENCY",
+      "hero_score": 96,
+      "hero_caption": "#1 · Ship onboarding fix Friday",
+      "cue": "urgency",
+      "cues": {
+        "scan": "flags",
+        "list": "decision",
+        "badges": "owner",
+        "badge_words": [
+          "decision",
+          "owner",
+          "deadline"
+        ],
+        "hero": "ranked"
+      },
+      "index": 2,
+      "start": 15.129,
+      "duration": 6.8,
+      "end": 21.929,
+      "voice_file": "audio/vo_03.wav",
+      "voice_offset": 15.329,
+      "voice_duration": 6.15,
+      "aligner": "energy"
+    },
+    {
+      "template": "reframe",
+      "voiceover": "Export straight to Markdown or drop it into Slack! No meeting bots. No monthly seat fees.",
+      "headline": "RECAP.",
+      "phase_titles": [
+        "RECAP.",
+        "MARKDOWN.",
+        "SLACK."
+      ],
+      "caption_words": [
+        "CLEAR",
+        "NEXT",
+        "STEPS"
+      ],
+      "clip_count": 6,
+      "clip_prefix": "NOTE",
+      "no_items": [
+        [
+          "NO MEETING",
+          "BOTS"
+        ],
+        [
+          "NO MONTHLY",
+          "SEAT FEES"
+        ]
+      ],
+      "asset": "dashboard.png",
+      "footnote": "Mock product screen",
+      "cue": "export",
+      "cues": {
+        "reframe": "export",
+        "caption": "Markdown",
+        "export": "Slack",
+        "no1": "bots",
+        "no2": "seat"
+      },
+      "index": 3,
+      "start": 21.929,
+      "duration": 7.508,
+      "end": 29.437,
+      "voice_file": "audio/vo_04.wav",
+      "voice_offset": 22.129,
+      "voice_duration": 6.858,
+      "aligner": "energy"
+    },
+    {
+      "template": "end_card",
+      "voiceover": "Every decision, zero meeting bots. Download NotePulse free for Mac and Windows.",
+      "headline": "TRY FREE.",
+      "product_name": "NotePulse",
+      "logo_text": "N",
+      "cta": "TRY FREE.",
+      "subheadline": "Mac & Windows · No bots needed",
+      "cue": "download",
+      "cues": {
+        "cta": "download"
+      },
+      "index": 4,
+      "start": 29.437,
+      "duration": 7.643,
+      "end": 37.08,
+      "voice_file": "audio/vo_05.wav",
+      "voice_offset": 29.637,
+      "voice_duration": 5.843,
+      "aligner": "energy"
+    }
+  ]
+}

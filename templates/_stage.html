@@ -1,0 +1,815 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+:root {
+  --bg: #0c0d0e;
+  --fg: #f4f5f2;
+  --accent: #c9ec78;
+  --accent-text: #c9ec78;
+  --on-accent: #0f1306;
+  --danger: #f26d6d;
+  --secondary: #9a8fff;
+  --tertiary: #f29a6b;
+  --card: #15171a;
+  --card-border: rgba(244,245,242,0.11);
+  --surface-alt: #1f2226;
+  --muted: #999da3;
+  --card-radius: 32px;
+  --card-border-w: 1.5px;
+  --card-shadow: 0 24px 60px rgba(0,0,0,0.20);
+  --font-display: 'Noto Sans Display', 'Noto Sans', 'Liberation Sans', system-ui, sans-serif;
+  --font-body: 'Noto Sans', 'Liberation Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Liberation Mono', monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  width:1080px;height:1920px;overflow:hidden;
+  background:var(--bg);font-family:var(--font-body);color:var(--fg);
+  -webkit-font-smoothing:antialiased;
+  font-variant-numeric:tabular-nums;
+}
+div,span,svg,img{position:absolute}
+.big{
+  font-family:var(--font-display);font-weight:700;text-align:center;
+  width:960px;left:60px;line-height:1.02;letter-spacing:-0.032em;
+  text-wrap:balance;
+}
+.kicker{
+  left:60px;width:960px;text-align:center;
+  font-family:var(--font-body);font-weight:600;font-size:36px;line-height:1.1;
+  letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);
+}
+.kicker-left{
+  left:70px;width:940px;text-align:left;
+  font-family:var(--font-body);font-weight:600;font-size:36px;line-height:1.1;
+  letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);
+}
+.rule{
+  height:1.5px;background:var(--card-border);
+}
+.lm{color:var(--accent-text)}
+.sc{left:0;top:0;width:1080px;height:1920px;display:none}
+.chip{
+  font-family:var(--font-body);font-weight:600;border-radius:999px;
+  padding:16px 34px;font-size:36px;line-height:1.1;white-space:nowrap;
+  letter-spacing:0.01em;
+}
+.card{
+  background:var(--card);
+  border:var(--card-border-w) solid var(--card-border);
+  border-radius:var(--card-radius);
+  box-shadow:var(--card-shadow);
+}
+.num{font-variant-numeric:tabular-nums}
+
+/* Static subtle film grain (deterministic, zero animations/network) */
+#grain{
+  left:0;top:0;width:1080px;height:1920px;pointer-events:none;z-index:4;
+  opacity:0.036;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:220px 220px;
+}
+body[data-polarity="light"] #grain{opacity:0.028}
+
+/* Theme & font refinements */
+body[data-theme="editorial_light"] .big,
+body[data-font="editorial_serif"] .big,
+body[data-font="literary_serif"] .big {
+  font-weight:600;letter-spacing:-0.026em;line-height:1.04;
+}
+body[data-theme="brutalist"] .chip { border-radius:6px; border:3px solid var(--fg); box-shadow:5px 5px 0 var(--fg); }
+body[data-theme="glass_minimal"] .card { backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
+body[data-theme="terminal_dev"] .big { font-weight:700; letter-spacing:-0.03em; }
+body[data-theme="terminal_dev"] .chip { border-radius:10px; border:1.5px solid var(--accent); }
+
+/* Editorial captions — zero harsh strokes, crisp hierarchy & calm motion */
+#cap{
+  left:60px;width:960px;top:1510px;text-align:center;z-index:10;
+  font-variant-numeric:tabular-nums;
+}
+#cap .cap-bar{
+  position:static;display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;
+  max-width:960px;padding:16px 26px;border-radius:22px;
+  background:rgba(14,15,18,0.86);
+  border:1.5px solid rgba(255,255,255,0.11);
+  box-shadow:0 18px 42px rgba(0,0,0,0.30);
+}
+#cap span{
+  position:static;display:inline-block;
+  font:600 50px/1.18 var(--font-body);letter-spacing:-0.015em;
+  color:rgba(244,245,242,0.68);
+  padding:4px 12px;border-radius:12px;
+}
+#cap span.on{
+  background:var(--accent);color:var(--on-accent);
+  font-weight:700;
+}
+
+body[data-polarity="light"] #cap .cap-bar{
+  background:rgba(253,252,250,0.92);
+  border:1.5px solid rgba(24,24,22,0.10);
+  box-shadow:0 14px 36px rgba(18,18,22,0.08);
+}
+body[data-polarity="light"] #cap span{
+  color:rgba(24,24,22,0.58);
+}
+body[data-polarity="light"] #cap span.on{
+  background:var(--accent);color:var(--on-accent);
+}
+
+/* Specific caption modes */
+body[data-cap="editorial_bar"] #cap .cap-bar{
+  background:rgba(253,252,250,0.94);
+  border:1.5px solid var(--card-border);
+  box-shadow:0 16px 40px rgba(18,18,22,0.08);
+  border-radius:18px;padding:18px 30px;
+}
+body[data-polarity="dark"][data-cap="editorial_bar"] #cap .cap-bar{
+  background:rgba(20,22,26,0.90);
+}
+body[data-cap="editorial_bar"] #cap span{
+  font:600 50px/1.2 var(--font-display);letter-spacing:-0.015em;
+  padding:2px 10px;border-radius:10px;
+  color:var(--muted);
+}
+body[data-cap="editorial_bar"] #cap span.on{
+  background:transparent;color:var(--accent-text);
+  font-weight:700;
+  box-shadow:inset 0 -4px 0 var(--accent);
+  border-radius:0;
+}
+
+body[data-cap="glass_pill"] #cap .cap-bar{
+  background:rgba(16,22,36,0.72);
+  border:1.5px solid rgba(255,255,255,0.16);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-radius:999px;padding:16px 34px;
+}
+body[data-polarity="light"][data-cap="glass_pill"] #cap .cap-bar{
+  background:rgba(255,255,255,0.78);
+  border-color:rgba(17,24,39,0.12);
+}
+body[data-cap="glass_pill"] #cap span{
+  font:600 48px/1.18 var(--font-body);
+  padding:4px 14px;border-radius:999px;
+}
+body[data-cap="glass_pill"] #cap span.on{
+  background:var(--accent);color:var(--on-accent);
+}
+
+body[data-cap="brutal_block"] #cap .cap-bar{
+  background:var(--card);border:3px solid var(--fg);
+  border-radius:8px;box-shadow:6px 6px 0 var(--fg);
+  padding:14px 24px;
+}
+body[data-cap="brutal_block"] #cap span{
+  font:800 50px/1.15 var(--font-display);text-transform:uppercase;
+  color:var(--fg);opacity:0.65;
+  padding:2px 10px;border-radius:4px;
+}
+body[data-cap="brutal_block"] #cap span.on{
+  opacity:1;background:var(--accent);color:var(--on-accent);
+}
+
+body[data-cap="terminal_cmd"] #cap .cap-bar{
+  background:var(--card);border:1.5px solid var(--card-border);
+  border-radius:12px;padding:16px 26px;
+}
+body[data-cap="terminal_cmd"] #cap span{
+  font:500 44px/1.22 var(--font-mono);
+  color:var(--muted);padding:3px 10px;border-radius:6px;
+}
+body[data-cap="terminal_cmd"] #cap span.on{
+  background:var(--accent);color:var(--on-accent);font-weight:700;
+}
+
+body[data-cap="underline_focus"] #cap .cap-bar{
+  background:transparent;border:0;box-shadow:none;padding:8px 16px;
+}
+body[data-cap="underline_focus"] #cap span{
+  font:700 56px/1.2 var(--font-display);letter-spacing:-0.02em;
+  color:var(--muted);
+  padding:4px 8px;border-radius:0;
+  border-bottom:4px solid transparent;
+}
+body[data-cap="underline_focus"] #cap span.on{
+  background:transparent;color:var(--fg);
+  border-bottom-color:var(--accent);
+}
+
+body[data-cap="boxed_invert"] #cap .cap-bar{
+  background:var(--fg);border:0;border-radius:16px;padding:16px 28px;
+  box-shadow:0 20px 44px rgba(0,0,0,0.22);
+}
+body[data-cap="boxed_invert"] #cap span{
+  font:700 50px/1.18 var(--font-display);letter-spacing:-0.015em;
+  color:var(--bg);opacity:0.62;padding:3px 12px;border-radius:10px;
+}
+body[data-cap="boxed_invert"] #cap span.on{
+  opacity:1;background:var(--accent);color:var(--on-accent);
+}
+</style>
+
+<div id="bg" style="left:0;top:0;width:1080px;height:1920px">
+  <div id="b1" style="width:1400px;height:1400px;border-radius:50%"></div>
+  <div id="b2" style="width:1200px;height:1200px;border-radius:50%"></div>
+  <div id="grid" style="left:-90px;top:-90px;width:1260px;height:2100px;background-image:linear-gradient(rgba(255,255,255,0.032) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.032) 1px,transparent 1px);background-size:90px 90px"></div>
+</div>
+<div id="grain"></div>
+
+<div id="cam" style="left:0;top:0;width:1080px;height:1920px"></div>
+<div id="cap"></div>
+<div id="wipe" style="left:0;top:0;width:1080px;height:1920px;overflow:hidden;z-index:20"><div></div><div></div><div></div></div>
+<div id="flash" style="left:0;top:0;width:1080px;height:1920px;background:#fff;opacity:0;z-index:25"></div>
+
+<!--DATA_SCRIPTS-->
+
+<script>
+window.BR = (() => {
+  const $ = i => document.getElementById(i);
+  const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const pr = (t, a, d = .48) => cl((t - a) / d);
+  const out = x => 1 - Math.pow(1 - x, 3.2);
+  const quint = x => 1 - Math.pow(1 - x, 5);
+  const back = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 + 1.45 * Math.pow(x - 1, 3) + 0.45 * Math.pow(x - 1, 2);
+  const io = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const set = (e, o) => {
+    const el = typeof e === 'string' ? $(e) : e;
+    if (!el) return;
+    const s = el.style;
+    for (const k in o) s[k] = o[k];
+  };
+  const vis = (e, v) => set(e, { display: v ? 'block' : 'none' });
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+
+  const cleanWord = w => String(w || '').replace(/[^a-zA-Z0-9'-]/g, '').toLowerCase();
+
+  // Append hex alpha cleanly for #rrggbb colors; fallback to rgba for others
+  function alpha(hex, a) {
+    const m = String(hex || '').trim().match(/^#([0-9a-f]{6})$/i);
+    if (!m) return `rgba(128,128,128,${a})`;
+    const n = parseInt(m[1], 16);
+    const r = (n >> 16) & 255;
+    const g = (n >> 8) & 255;
+    const b = n & 255;
+    return `rgba(${r},${g},${b},${a})`;
+  }
+
+  function parseHexRgb(hex) {
+    const m = String(hex || '').trim().match(/^#([0-9a-f]{6})$/i);
+    if (!m) return null;
+    const n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function relLum([r, g, b]) {
+    const f = v => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+  function cRatio(rgb1, rgb2) {
+    const l1 = relLum(rgb1), l2 = relLum(rgb2);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+  function toHex([r, g, b]) {
+    const h = v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+    return `#${h(r)}${h(g)}${h(b)}`;
+  }
+  // Ensure accent text meets >= 4.6:1 contrast against background/card while keeping hue intact
+  function computeAccentText(accentHex, bgHex, polarity) {
+    const acc = parseHexRgb(accentHex);
+    const bg = parseHexRgb(bgHex);
+    if (!acc || !bg) return accentHex;
+    if (cRatio(acc, bg) >= 4.6) return accentHex;
+    const target = polarity === 'light' ? [18, 16, 14] : [250, 250, 248];
+    for (let step = 1; step <= 18; step++) {
+      const k = step / 18;
+      const mixed = [acc[0] + (target[0] - acc[0]) * k, acc[1] + (target[1] - acc[1]) * k, acc[2] + (target[2] - acc[2]) * k];
+      if (cRatio(mixed, bg) >= 4.8) return toHex(mixed);
+    }
+    return toHex(target);
+  }
+
+  const THEMES = {
+    kinetic_dark: {
+      name: 'kinetic_dark',
+      polarity: 'dark',
+      bgMode: 'blobs_grid',
+      wipeMode: 'dissolve',
+      colors: {
+        bg: '#0c0d0e', fg: '#f4f5f2', accent: '#c9ec78', on_accent: '#0f1306',
+        danger: '#f26d6d', secondary: '#9a8fff', tertiary: '#f29a6b',
+        card: '#15171a', card_border: 'rgba(244,245,242,0.11)', surface_alt: '#1f2226', muted: '#999da3'
+      },
+      cardRadius: '32px', cardBorderW: '1.5px', cardShadow: '0 24px 60px rgba(0,0,0,0.22)',
+      fontDisplay: "'Noto Sans Display', 'Noto Sans', 'Liberation Sans', system-ui, sans-serif",
+      fontBody: "'Noto Sans', 'Liberation Sans', system-ui, sans-serif"
+    },
+    editorial_light: {
+      name: 'editorial_light',
+      polarity: 'light',
+      bgMode: 'paper_dots',
+      wipeMode: 'slide',
+      colors: {
+        bg: '#f7f4ee', fg: '#1c1a17', accent: '#c24d31', on_accent: '#fffaf7',
+        danger: '#b83227', secondary: '#2f5699', tertiary: '#b87624',
+        card: '#fcfbf8', card_border: 'rgba(28,26,23,0.11)', surface_alt: '#ece7dc', muted: '#69645b'
+      },
+      cardRadius: '22px', cardBorderW: '1.5px', cardShadow: '0 14px 40px rgba(28,26,23,0.06)',
+      fontDisplay: "'Noto Serif Display', 'Noto Serif', 'Liberation Serif', Georgia, serif",
+      fontBody: "'Noto Sans', 'Liberation Sans', system-ui, sans-serif"
+    },
+    brutalist: {
+      name: 'brutalist',
+      polarity: 'light',
+      bgMode: 'brutal_grid',
+      wipeMode: 'shutter',
+      colors: {
+        bg: '#f9f6ee', fg: '#121210', accent: '#f2cf1d', on_accent: '#121210',
+        danger: '#d9381e', secondary: '#1c4ed8', tertiary: '#15803d',
+        card: '#ffffff', card_border: '#121210', surface_alt: '#ede8da', muted: '#52504a'
+      },
+      cardRadius: '6px', cardBorderW: '4px', cardShadow: '8px 8px 0 #121210',
+      fontDisplay: "'Noto Sans Display', 'Arial Black', 'Liberation Sans', sans-serif",
+      fontBody: "'Noto Sans', 'Liberation Sans', system-ui, sans-serif"
+    },
+    glass_minimal: {
+      name: 'glass_minimal',
+      polarity: 'dark',
+      bgMode: 'glass_mesh',
+      wipeMode: 'dissolve',
+      colors: {
+        bg: '#0b1019', fg: '#f2f6fb', accent: '#6ee7c0', on_accent: '#06261d',
+        danger: '#fb7185', secondary: '#8fa4ff', tertiary: '#56c2f6',
+        card: 'rgba(255,255,255,0.055)', card_border: 'rgba(255,255,255,0.12)', surface_alt: 'rgba(255,255,255,0.09)', muted: '#99a6bd'
+      },
+      cardRadius: '28px', cardBorderW: '1.5px', cardShadow: '0 24px 60px rgba(0,0,0,0.24)',
+      fontDisplay: "'Noto Sans Display', 'Noto Sans', system-ui, sans-serif",
+      fontBody: "'Noto Sans', system-ui, sans-serif"
+    },
+    terminal_dev: {
+      name: 'terminal_dev',
+      polarity: 'dark',
+      bgMode: 'terminal_crt',
+      wipeMode: 'scanline',
+      colors: {
+        bg: '#0b0f14', fg: '#e6edf3', accent: '#4ade80', on_accent: '#052110',
+        danger: '#f87171', secondary: '#60a5fa', tertiary: '#eab308',
+        card: '#121821', card_border: 'rgba(230,237,243,0.11)', surface_alt: '#1b2430', muted: '#8b96a5'
+      },
+      cardRadius: '14px', cardBorderW: '1.5px', cardShadow: '0 20px 48px rgba(0,0,0,0.28)',
+      fontDisplay: "'JetBrains Mono', 'Liberation Mono', monospace",
+      fontBody: "'Noto Sans', 'JetBrains Mono', system-ui, sans-serif"
+    }
+  };
+
+  let activeTheme = THEMES.kinetic_dark;
+
+  function applyBrand(brand = {}, design = {}) {
+    const isProc = design && design.mode === 'procedural';
+    const tName = !isProc && brand.theme && THEMES[brand.theme] ? brand.theme : 'kinetic_dark';
+    const th = isProc ? {
+      name: 'procedural',
+      polarity: design.polarity || 'dark',
+      bgMode: design.bgMode || 'blobs_grid',
+      wipeMode: design.wipeMode || 'dissolve',
+      capMode: design.capMode || 'neon_pill',
+      fontPair: design.fontPair || 'modern_sans',
+      colors: design.colors || THEMES.kinetic_dark.colors,
+      cardRadius: design.cardRadius || '32px',
+      cardBorderW: design.cardBorderW || '1.5px',
+      cardShadow: design.cardShadow || 'none',
+      fontDisplay: design.fontDisplay || THEMES.kinetic_dark.fontDisplay,
+      fontBody: design.fontBody || THEMES.kinetic_dark.fontBody,
+    } : {
+      ...THEMES[tName],
+      fontPair: tName === 'editorial_light' ? 'editorial_serif' : (tName === 'terminal_dev' ? 'dev_mono' : 'modern_sans'),
+      capMode: tName === 'editorial_light' ? 'editorial_bar' : (tName === 'brutalist' ? 'brutal_block' : (tName === 'glass_minimal' ? 'glass_pill' : (tName === 'terminal_dev' ? 'terminal_cmd' : 'neon_pill')))
+    };
+
+    activeTheme = th;
+    if (document.body) {
+      document.body.dataset.theme = th.name;
+      document.body.dataset.polarity = th.polarity;
+      document.body.dataset.cap = th.capMode;
+      document.body.dataset.font = th.fontPair || 'modern_sans';
+    }
+
+    const r = document.documentElement.style;
+    const override = Boolean(brand._theme_override);
+    const bc = brand.colors || {};
+    const tc = th.colors;
+    const c = (isProc || override) ? { ...tc } : { ...tc, ...bc };
+
+    const accentText = computeAccentText(c.accent, c.bg, th.polarity);
+    c.accent_text = accentText;
+
+    r.setProperty('--bg', c.bg);
+    r.setProperty('--fg', c.fg);
+    r.setProperty('--accent', c.accent);
+    r.setProperty('--accent-text', accentText);
+    r.setProperty('--on-accent', c.on_accent);
+    r.setProperty('--danger', c.danger);
+    r.setProperty('--secondary', c.secondary);
+    r.setProperty('--tertiary', c.tertiary);
+    r.setProperty('--card', c.card);
+    r.setProperty('--card-border', c.card_border);
+    r.setProperty('--surface-alt', c.surface_alt || tc.surface_alt);
+    r.setProperty('--muted', c.muted || tc.muted);
+    r.setProperty('--card-radius', th.cardRadius);
+    r.setProperty('--card-border-w', th.cardBorderW);
+    r.setProperty('--card-shadow', th.cardShadow);
+
+    const fDisp = (!isProc && !override && brand.font_display && tName === 'kinetic_dark')
+      ? `'${brand.font_display}', ${th.fontDisplay}`
+      : th.fontDisplay;
+    const fBody = (!isProc && !override && brand.font_body && tName === 'kinetic_dark')
+      ? `'${brand.font_body}', ${th.fontBody}`
+      : th.fontBody;
+    r.setProperty('--font-display', fDisp);
+    r.setProperty('--font-body', fBody);
+
+    return { theme: th, colors: c };
+  }
+
+  function theme() { return activeTheme; }
+
+  const SAFE = Object.assign({
+    width: 1080,
+    height: 1920,
+    left: 60,
+    right: 1020,
+    top: 120,
+    bottom: 1450,
+    captionTop: 1485,
+    captionBottom: 1840,
+  }, window.SAFE_MARGINS || {});
+
+  function wordTime(sceneIdx, keyword, fallbackFrac = 0.5) {
+    const tl = window.TIMELINE;
+    const sc = tl.scenes[sceneIdx];
+    const words = window.WORDS || [];
+    const hasSceneWords = Boolean(window.HAS_WORDS) || words.some(w => w.n === sceneIdx);
+    if (keyword) {
+      const targetTokens = String(keyword).trim().split(/\s+/).map(cleanWord).filter(Boolean);
+      const sceneWords = words.filter(w => w.n === sceneIdx);
+      if (targetTokens.length > 0 && sceneWords.length > 0) {
+        const wTokens = sceneWords.map(w => cleanWord(w.w));
+        for (let i = 0; i <= wTokens.length - targetTokens.length; i++) {
+          let ok = true;
+          for (let j = 0; j < targetTokens.length; j++) {
+            if (wTokens[i + j] !== targetTokens[j]) { ok = false; break; }
+          }
+          if (ok) return sceneWords[i].s;
+        }
+      }
+      if (hasSceneWords && window.STRICT_CUES !== false) {
+        throw new Error(`Missing whole-word timestamp for cue "${keyword}" in scene ${sceneIdx + 1}`);
+      }
+    }
+    return sc.start + sc.duration * fallbackFrac;
+  }
+
+  // Scale font size down cleanly to fit character budget and container width
+  function fitSize(text, basePx, maxChars, minPx = 38) {
+    const len = Math.max(1, String(text || '').length);
+    if (len <= maxChars) return basePx;
+    return Math.max(minPx, Math.round(basePx * (maxChars / len)));
+  }
+
+  // Safe single-line pixel-width fitter for 960px safe canvas (conservative for serif/mono/uppercase)
+  function fitWidth(text, maxWidthPx, basePx, minPx = 38, charRatio = 0.62) {
+    const s = String(text || '');
+    const isUpper = s === s.toUpperCase() && /[A-Z]/.test(s);
+    const ratio = isUpper ? Math.max(charRatio, 0.68) : charRatio;
+    const needed = Math.max(1, s.length) * ratio * basePx;
+    if (needed <= maxWidthPx) return basePx;
+    return Math.max(minPx, Math.floor((maxWidthPx / (Math.max(1, s.length) * ratio))));
+  }
+
+  function speakerSVG(w, h, id, accent) {
+    const acc = accent || '#c9ec78';
+    return `<svg width="${w}" height="${h}" viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet">
+      <defs><linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#1e222e"/><stop offset="1" stop-color="#111a1d"/>
+      </linearGradient></defs>
+      <rect x="-300" y="-300" width="700" height="700" fill="url(#g${id})"/>
+      <circle cx="50" cy="46" r="32" fill="${acc}" opacity=".10"/>
+      <path d="M18 101c2-28 16-36 32-36s30 8 32 36z" fill="#3a4556"/>
+      <rect x="45" y="54" width="10" height="12" rx="4" fill="#d9ad8c"/>
+      <circle cx="50" cy="43" r="14" fill="#e6bda0"/>
+      <path d="M35 43c-1-22 31-22 30 0-4-10-26-10-30 0z" fill="#1d1b22"/>
+    </svg>`;
+  }
+
+  const templates = {};
+  const customScenes = {};
+  return {
+    $, cl, pr, out, quint, back, io, lerp, set, vis, esc, cleanWord, alpha, SAFE,
+    applyBrand, theme, wordTime, fitSize, fitWidth, speakerSVG,
+    register(name, def) { templates[name] = def; },
+    get(name) { return templates[name]; },
+    registerCustom(sceneIdx, def) { customScenes[Number(sceneIdx)] = def; },
+    getCustom(sceneIdx) { return customScenes[Number(sceneIdx)] || null; }
+  };
+})();
+</script>
+
+<!--TEMPLATE_SCRIPTS-->
+
+<script>
+(() => {
+  const { $, cl, pr, io, lerp, set, vis, alpha, applyBrand, get } = window.BR;
+  const BRAND = window.BRAND || {};
+  const DESIGN = window.DESIGN || {};
+  const TL = window.TIMELINE;
+  const WORDS = window.WORDS || [];
+  const applied = applyBrand(BRAND, DESIGN);
+  const th = applied.theme;
+  const c = applied.colors;
+
+  const accent = c.accent;
+  const danger = c.danger;
+  const secondary = c.secondary;
+  const bg = c.bg;
+  const fg = c.fg;
+  const onAccent = c.on_accent;
+  const muted = c.muted;
+  const card = c.card;
+  const cardBorder = c.card_border;
+  const surfaceAlt = c.surface_alt;
+  const bpm = (TL.audio && TL.audio.bpm) || 120;
+  const beatDur = 60 / bpm;
+
+  // Configure subtle background textures per mode
+  const gridEl = $('grid');
+  if (th.bgMode === 'paper_dots') {
+    set(gridEl, {
+      backgroundImage: `radial-gradient(${alpha(fg, 0.085)} 1.5px, transparent 1.5px)`,
+      backgroundSize: '40px 40px'
+    });
+  } else if (th.bgMode === 'brutal_grid') {
+    set(gridEl, {
+      backgroundImage: `linear-gradient(${alpha(fg, 0.075)} 1.5px, transparent 1.5px), linear-gradient(90deg, ${alpha(fg, 0.075)} 1.5px, transparent 1.5px)`,
+      backgroundSize: '64px 64px'
+    });
+  } else if (th.bgMode === 'glass_mesh') {
+    set(gridEl, { display: 'none' });
+  } else if (th.bgMode === 'terminal_crt') {
+    set(gridEl, {
+      backgroundImage: `repeating-linear-gradient(0deg, ${alpha(accent, 0.035)} 0px, ${alpha(accent, 0.035)} 1.5px, transparent 1.5px, transparent 8px)`,
+      backgroundSize: '100% 8px'
+    });
+  } else if (th.bgMode === 'diagonal_stripes') {
+    const col = alpha(fg, th.polarity === 'light' ? 0.032 : 0.028);
+    set(gridEl, {
+      backgroundImage: `repeating-linear-gradient(-45deg, ${col} 0px, ${col} 1.5px, transparent 1.5px, transparent 52px)`,
+      backgroundSize: '74px 74px'
+    });
+  } else if (th.bgMode === 'aurora_rings' || th.bgMode === 'minimal_solid') {
+    set(gridEl, { display: 'none' });
+  } else {
+    const col = alpha(fg, th.polarity === 'light' ? 0.035 : 0.032);
+    set(gridEl, {
+      backgroundImage: `linear-gradient(${col} 1px, transparent 1px), linear-gradient(90deg, ${col} 1px, transparent 1px)`,
+      backgroundSize: '90px 90px'
+    });
+  }
+
+  // Build DOM containers for each scene
+  const cam = $('cam');
+  const sceneVariants = (DESIGN && DESIGN.scene_variants) || [];
+  const instances = TL.scenes.map((sc, idx) => {
+    const el = document.createElement('div');
+    el.className = 'sc';
+    el.id = 'sc_' + idx;
+    cam.appendChild(el);
+    const customTpl = window.BR.getCustom(idx);
+    const tpl = (window.USE_CUSTOM_SCENES !== false && customTpl) ? customTpl : get(sc.template);
+    const source = (window.USE_CUSTOM_SCENES !== false && customTpl) ? 'custom' : 'template';
+    if (!tpl) {
+      el.innerHTML = `<div class="big" style="top:860px;font-size:56px">Missing template: ${sc.template}</div>`;
+      return { el, sc, idx, tpl: null, source, flashTimes: [] };
+    }
+    const variant = sc.variant !== undefined ? Number(sc.variant) : (sceneVariants[idx] ?? 0);
+    const ctx = {
+      el, sc, idx, variant, brand: BRAND, design: DESIGN, tl: TL, theme: th,
+      safe: window.BR.SAFE,
+      colors: { accent, accentText: c.accent_text || accent, danger, secondary, tertiary: c.tertiary, bg, fg, onAccent, muted, card, cardBorder, surfaceAlt }
+    };
+    const meta = tpl.build(ctx) || {};
+    return { el, sc, idx, tpl, source, ctx, flashTimes: meta.flashTimes || [] };
+  });
+
+  // Caption grouping (<=3 words, <=18 chars, break on punctuation)
+  const groups = [];
+  {
+    let g = [];
+    for (const w of WORDS) {
+      g.push(w);
+      if (g.length === 3 || /[.!?,]$/.test(w.w) || g.map(x => x.w).join(' ').length > 18) {
+        groups.push(g);
+        g = [];
+      }
+    }
+    if (g.length) groups.push(g);
+  }
+
+  const cuts = TL.scenes.slice(1).map(s => s.start);
+  const allFlashes = instances.flatMap(inst => inst.flashTimes || []);
+
+  window.render = T => {
+    let n = 0;
+    while (n < TL.scenes.length - 1 && T >= TL.scenes[n + 1].start) n++;
+    for (let i = 0; i < instances.length; i++) vis(instances[i].el, i === n);
+
+    const active = instances[n];
+    const isHook = active.sc.template === 'hook';
+
+    // Calm ambient background motion
+    if (th.bgMode === 'blobs_grid' || th.bgMode === 'glass_mesh') {
+      const a1 = th.polarity === 'light' ? 0.08 : 0.14;
+      const a2 = th.polarity === 'light' ? 0.07 : 0.12;
+      const b1Col = alpha(isHook ? accent : (n % 2 ? secondary : accent), a1);
+      const b2Col = alpha(n % 2 ? accent : secondary, a2);
+      set('b1', {
+        display: 'block',
+        left: (-460 + Math.sin(T * 0.35) * 140) + 'px',
+        top: (-320 + Math.cos(T * 0.28) * 130) + 'px',
+        background: `radial-gradient(closest-side,${b1Col},transparent)`
+      });
+      set('b2', {
+        display: 'block',
+        left: (180 + Math.cos(T * 0.32) * 160) + 'px',
+        top: (900 + Math.sin(T * 0.4) * 140) + 'px',
+        background: `radial-gradient(closest-side,${b2Col},transparent)`
+      });
+      if (th.bgMode === 'blobs_grid') {
+        set('grid', { transform: `translate(${(T * 8) % 90}px,${(T * 12) % 90}px)` });
+      }
+    } else if (th.bgMode === 'paper_dots') {
+      set('b1', {
+        display: 'block',
+        left: (-340 + Math.sin(T * 0.22) * 90) + 'px',
+        top: (-240 + Math.cos(T * 0.18) * 80) + 'px',
+        background: `radial-gradient(closest-side,${alpha(accent, 0.075)},transparent)`
+      });
+      set('b2', {
+        display: 'block',
+        left: (320 + Math.cos(T * 0.2) * 80) + 'px',
+        top: (1080 + Math.sin(T * 0.24) * 70) + 'px',
+        background: `radial-gradient(closest-side,${alpha(secondary, 0.055)},transparent)`
+      });
+      set('grid', { transform: `translate(${(T * 4) % 40}px,${(T * 6) % 40}px)` });
+    } else if (th.bgMode === 'brutal_grid') {
+      set('b1', { display: 'none' });
+      set('b2', { display: 'none' });
+      set('grid', { transform: `translate(0px,${(T * 8) % 64}px)` });
+    } else if (th.bgMode === 'terminal_crt') {
+      set('b1', {
+        display: 'block', left: '-220px', top: '-320px',
+        background: `radial-gradient(closest-side,${alpha(accent, 0.09)},transparent)`
+      });
+      set('b2', { display: 'none' });
+      set('grid', { transform: `translate(0px,${(T * 14) % 8}px)` });
+    } else if (th.bgMode === 'diagonal_stripes') {
+      set('b1', {
+        display: 'block', left: '-260px', top: '-260px',
+        background: `radial-gradient(closest-side,${alpha(accent, 0.08)},transparent)`
+      });
+      set('b2', { display: 'none' });
+      set('grid', { transform: `translate(${(T * 8) % 74}px,${(T * 8) % 74}px)` });
+    } else if (th.bgMode === 'aurora_rings') {
+      set('b1', {
+        display: 'block',
+        left: (-220 + Math.sin(T * 0.3) * 110) + 'px',
+        top: (-160 + Math.cos(T * 0.25) * 100) + 'px',
+        background: `radial-gradient(closest-side, transparent 62%, ${alpha(accent, 0.14)} 74%, transparent 86%)`
+      });
+      set('b2', {
+        display: 'block',
+        left: (120 + Math.cos(T * 0.28) * 120) + 'px',
+        top: (760 + Math.sin(T * 0.32) * 110) + 'px',
+        background: `radial-gradient(closest-side, transparent 60%, ${alpha(secondary, 0.14)} 72%, transparent 86%)`
+      });
+    } else if (th.bgMode === 'minimal_solid') {
+      set('b1', { display: 'none' });
+      set('b2', { display: 'none' });
+    }
+
+    // Gentle optical breathing on kinetic_dark only; rock-steady on editorial themes
+    const beat = (T % beatDur) / beatDur;
+    const punch = (th.name === 'kinetic_dark' && !isHook) ? 0.0025 : 0;
+    set('cam', { transform: `scale(${1 + punch * Math.pow(1 - beat, 3)})` });
+
+    // Captions
+    let gi = -1;
+    for (let i = 0; i < groups.length; i++) {
+      if (T >= groups[i][0].s - .05) gi = i;
+    }
+    const g = groups[gi];
+    const capEl = $('cap');
+    if (g && T < g[g.length - 1].e + .45) {
+      capEl.innerHTML = `<div class="cap-bar">${g.map(w =>
+        `<span class="${T >= w.s && T < w.e + .06 ? 'on' : ''}">${window.BR.esc(w.w.replace(/[.,]$/, ''))}</span>`
+      ).join('')}</div>`;
+    } else {
+      capEl.innerHTML = '';
+    }
+
+    // Refined scene transitions
+    const wp = $('wipe').children;
+    const near = cuts.find(s => Math.abs(T - s) < .38);
+    if (near === undefined) {
+      [...wp].forEach(e => { e.style.display = 'none'; });
+    } else if (th.wipeMode === 'diagonal') {
+      const wipeColors = [bg, accent, fg];
+      [...wp].forEach((e, i) => {
+        const p = io(cl((T - near + .30 - i * .035) / .56));
+        set(e, {
+          display: 'block', left: '-400px', width: '1900px', height: '2300px',
+          top: lerp(2100, -2500, p) + 'px', background: wipeColors[i], transform: 'skewY(-10deg)', opacity: i === 2 ? 0.14 : 1
+        });
+      });
+    } else if (th.wipeMode === 'slide') {
+      const wipeColors = [bg, surfaceAlt, accent];
+      [...wp].forEach((e, i) => {
+        const p = io(cl((T - near + .26 - i * .035) / .48));
+        set(e, {
+          display: 'block', top: '0px', width: i === 2 ? '12px' : '1080px', height: '1920px',
+          left: lerp(1080, -1080, p) + 'px', background: wipeColors[i], transform: 'none', opacity: 1
+        });
+      });
+    } else if (th.wipeMode === 'shutter') {
+      const wipeColors = [fg, accent, fg];
+      [...wp].forEach((e, i) => {
+        const p = io(cl((T - near + .22 - i * .03) / .40));
+        set(e, {
+          display: 'block', left: '0px', width: '1080px', height: '1920px',
+          top: lerp(1920, -1920, p) + 'px', background: wipeColors[i], transform: 'none', opacity: 1
+        });
+      });
+    } else if (th.wipeMode === 'dissolve') {
+      const dist = Math.abs(T - near) / 0.24;
+      const op = cl(1 - dist);
+      set(wp[0], {
+        display: 'block', left: '0px', top: '0px', width: '1080px', height: '1920px',
+        background: bg, transform: 'none', opacity: op * 0.92
+      });
+      set(wp[1], { display: 'none' });
+      set(wp[2], { display: 'none' });
+    } else if (th.wipeMode === 'curtain_split') {
+      const p = io(cl((T - near + .26) / .52));
+      const open = p < 0.5 ? p * 2 : (1 - p) * 2;
+      set(wp[0], {
+        display: 'block', left: '0px', top: '0px', width: '540px', height: '1920px',
+        background: bg, borderRight: `2px solid ${alpha(accent, 0.7)}`,
+        transform: `translateX(${(open - 1) * 542}px)`, opacity: 1
+      });
+      set(wp[1], {
+        display: 'block', left: '540px', top: '0px', width: '540px', height: '1920px',
+        background: bg, borderLeft: `2px solid ${alpha(accent, 0.7)}`,
+        transform: `translateX(${(1 - open) * 542}px)`, opacity: 1
+      });
+      set(wp[2], { display: 'none' });
+    } else if (th.wipeMode === 'iris_circle') {
+      const p = io(cl((T - near + .24) / .48));
+      const rad = Math.sin(p * Math.PI);
+      set(wp[0], {
+        display: 'block', left: '540px', top: '960px', width: '2400px', height: '2400px',
+        borderRadius: '50%', background: bg,
+        border: `3px solid ${alpha(accent, 0.35)}`,
+        transform: `translate(-50%, -50%) scale(${rad})`, opacity: 0.94
+      });
+      set(wp[1], { display: 'none' });
+      set(wp[2], { display: 'none' });
+    } else if (th.wipeMode === 'scanline') {
+      const p = io(cl((T - near + .24) / .46));
+      set(wp[0], {
+        display: 'block', left: '0px', width: '1080px', height: '4px',
+        top: lerp(0, 1920, p) + 'px', background: accent, transform: 'none', opacity: 0.95
+      });
+      set(wp[1], {
+        display: 'block', left: '0px', width: '1080px', height: '180px',
+        top: lerp(-180, 1920, p) + 'px',
+        background: `linear-gradient(to bottom, transparent, ${alpha(bg, 0.92)})`,
+        transform: 'none', opacity: 1
+      });
+      set(wp[2], { display: 'none' });
+    }
+
+    // Subtle editorial flash (barely perceptible veil, never jarring strobe)
+    const fl = allFlashes.length ? Math.max(...allFlashes.map(s => T >= s ? 1 - pr(T, s, .28) : 0)) : 0;
+    const flMax = th.polarity === 'light' ? 0.14 : 0.18;
+    set('flash', { opacity: fl * flMax, background: th.polarity === 'light' ? accent : '#f6f5f2' });
+
+    // Active scene frame
+    if (active.tpl) {
+      active.tpl.render(T, T - active.sc.start, active.ctx);
+    }
+  };
+
+  window.render(0);
+})();
+</script>

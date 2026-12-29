@@ -1,0 +1,12 @@
+{
+  "name": "FocusFlow",
+  "logo_text": "F",
+  "logo": "",
+  "tagline": "Reclaim your deep work.",
+  "theme": "auto",
+  "video_type": "explainer",
+  "audio": {
+    "bpm": 112,
+    "mood": "minimal"
+  }
+}

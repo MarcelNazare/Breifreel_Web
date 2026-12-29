@@ -1,0 +1,27 @@
+{
+  "vo_01": {
+    "text": "Every single ping costs twenty three minutes of lost focus.",
+    "provider": "sapi",
+    "hash": "d3ac5a5031046a9d"
+  },
+  "vo_02": {
+    "text": "FocusFlow fixes that in three steps: pick a task, mute distractions, and lock in for fifty minutes.",
+    "provider": "sapi",
+    "hash": "034ec6f1428fd293"
+  },
+  "vo_03": {
+    "text": "Compare scattered multitasking with calm, uninterrupted flow.",
+    "provider": "sapi",
+    "hash": "88dd9c6d1bb51070"
+  },
+  "vo_04": {
+    "text": "Makers rate it four point nine stars for protecting their mornings.",
+    "provider": "sapi",
+    "hash": "8b9c0e24778032f0"
+  },
+  "vo_05": {
+    "text": "Start your first focus block at focusflow dot app today.",
+    "provider": "sapi",
+    "hash": "195261b3368b5dc1"
+  }
+}
